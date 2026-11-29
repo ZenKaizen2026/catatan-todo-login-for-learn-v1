@@ -99,42 +99,61 @@ export function CategoryManager({
 
   return (
     <aside className="card category-panel" aria-labelledby="category-heading">
-      <h2 id="category-heading" className="section-title">
-        Kategori
-      </h2>
+      <div className="category-panel-header">
+        <span className="section-icon-badge" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.4.6l1.3 1.3a2 2 0 0 0 1.4.6H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" />
+          </svg>
+        </span>
+        <h2 id="category-heading" className="section-title">
+          Kategori
+        </h2>
+      </div>
 
-      <form
-        className="category-create-form"
-        onSubmit={(event) => void handleCreateSubmit(event)}
-        noValidate
-      >
-        <label htmlFor="new-category-name" className="sr-only">
-          Nama kategori baru
-        </label>
-        <input
-          id="new-category-name"
-          type="text"
-          className="input"
-          maxLength={50}
-          placeholder="Tambah kategori baru..."
-          value={newName}
-          onChange={(event) => setNewName(event.target.value)}
-          disabled={isCreating}
-        />
-        <button
-          type="submit"
-          className="btn btn-primary btn-sm"
-          disabled={isCreating}
+      <div className="category-create-box">
+        <form
+          className="category-create-form"
+          onSubmit={(event) => void handleCreateSubmit(event)}
+          noValidate
         >
-          {isCreating ? 'Menambah...' : 'Tambah'}
-        </button>
-      </form>
+          <label htmlFor="new-category-name" className="sr-only">
+            Nama kategori baru
+          </label>
+          <input
+            id="new-category-name"
+            type="text"
+            className="input input-surface"
+            maxLength={50}
+            placeholder="Tambah kategori baru..."
+            value={newName}
+            onChange={(event) => setNewName(event.target.value)}
+            disabled={isCreating}
+          />
+          <button
+            type="submit"
+            className="btn btn-primary btn-sm btn-pill"
+            disabled={isCreating}
+          >
+            {isCreating ? 'Menambah...' : 'Tambah'}
+          </button>
+        </form>
 
-      {formError && (
-        <div className="alert alert-error alert-sm" role="alert">
-          {formError}
-        </div>
-      )}
+        {formError && (
+          <div className="alert alert-error alert-sm" role="alert">
+            {formError}
+          </div>
+        )}
+      </div>
 
       {isLoading ? (
         <div className="category-state" role="status" aria-live="polite">
@@ -145,7 +164,7 @@ export function CategoryManager({
           <p>{error}</p>
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-secondary btn-sm btn-pill"
             onClick={onRetry}
           >
             Coba Lagi
@@ -161,17 +180,19 @@ export function CategoryManager({
           <li>
             <button
               type="button"
+              aria-pressed={selectedCategoryId === ''}
               className={`category-filter-btn ${
                 selectedCategoryId === '' ? 'is-active' : ''
               }`}
               onClick={() => onSelectCategory('')}
             >
-              <span>Semua kategori</span>
+              <span className="category-name">Semua kategori</span>
             </button>
           </li>
 
           {categories.map((category) => {
             const isEditing = editingId === category.id;
+            const isActive = selectedCategoryId === category.id;
             return (
               <li key={category.id} className="category-item">
                 {isEditing ? (
@@ -205,14 +226,14 @@ export function CategoryManager({
                     <div className="category-edit-actions">
                       <button
                         type="submit"
-                        className="btn btn-primary btn-sm"
+                        className="btn btn-primary btn-sm btn-pill"
                         disabled={isSavingEdit}
                       >
                         Simpan
                       </button>
                       <button
                         type="button"
-                        className="btn btn-ghost btn-sm"
+                        className="btn btn-ghost btn-sm btn-pill"
                         onClick={cancelEdit}
                         disabled={isSavingEdit}
                       >
@@ -224,13 +245,14 @@ export function CategoryManager({
                   <div className="category-row">
                     <button
                       type="button"
+                      aria-pressed={isActive}
                       className={`category-filter-btn ${
-                        selectedCategoryId === category.id ? 'is-active' : ''
+                        isActive ? 'is-active' : ''
                       }`}
                       onClick={() => onSelectCategory(category.id)}
                     >
                       <span className="category-name">{category.name}</span>
-                      <span className="category-count">
+                      <span className="category-count tabular-nums">
                         {category.taskCount}
                       </span>
                     </button>

@@ -140,12 +140,30 @@ export function TaskForm({
       aria-labelledby="task-form-heading"
     >
       <div className="section-header">
-        <h2 id="task-form-heading" className="section-title">
-          {mode === 'create' ? 'Buat Tugas Baru' : 'Ubah Tugas'}
-        </h2>
+        <div className="section-heading-group">
+          <span className="section-icon-badge" aria-hidden="true">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+          </span>
+          <h2 id="task-form-heading" className="section-title">
+            {mode === 'create' ? 'Buat Tugas Baru' : 'Ubah Tugas'}
+          </h2>
+        </div>
         <button
           type="button"
-          className="btn btn-ghost btn-sm"
+          className="btn btn-ghost btn-sm btn-pill"
           onClick={onCancel}
           disabled={isSubmitting}
         >
@@ -159,7 +177,11 @@ export function TaskForm({
         </div>
       )}
 
-      <form className="stack-md" onSubmit={(event) => void handleSubmit(event)} noValidate>
+      <form
+        className="stack-md"
+        onSubmit={(event) => void handleSubmit(event)}
+        noValidate
+      >
         <div className="form-field">
           <label htmlFor="task-title">
             Judul tugas <span className="required-mark">*</span>
@@ -175,7 +197,9 @@ export function TaskForm({
             onChange={(event) => setTitle(event.target.value)}
             disabled={isSubmitting}
           />
-          <span className="field-hint">{title.trim().length}/120 karakter</span>
+          <span className="field-hint tabular-nums">
+            {title.trim().length}/120 karakter
+          </span>
         </div>
 
         <div className="form-field">
@@ -190,7 +214,7 @@ export function TaskForm({
             onChange={(event) => setDescription(event.target.value)}
             disabled={isSubmitting}
           />
-          <span className="field-hint">
+          <span className="field-hint tabular-nums">
             {description.trim().length}/1000 karakter
           </span>
         </div>

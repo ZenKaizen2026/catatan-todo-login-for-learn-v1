@@ -61,7 +61,9 @@ export function TaskList({
   if (isLoading) {
     return (
       <section className="card state-box" role="status" aria-live="polite">
-        <div className="spinner" aria-hidden="true" />
+        <div className="state-icon-wrap" aria-hidden="true">
+          <div className="spinner" aria-hidden="true" />
+        </div>
         <p className="state-title">Memuat daftar tugas...</p>
         <p className="state-description">
           Mohon tunggu sebentar, kami sedang mengambil data tugas Anda.
@@ -73,9 +75,30 @@ export function TaskList({
   if (error) {
     return (
       <section className="card state-box state-error" role="alert">
+        <span className="state-icon-wrap state-icon-error" aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v4" />
+            <path d="M12 16h.01" />
+          </svg>
+        </span>
         <p className="state-title">Gagal memuat tugas</p>
         <p className="state-description">{error}</p>
-        <button type="button" className="btn btn-primary" onClick={onRetry}>
+        <button
+          type="button"
+          className="btn btn-primary btn-pill"
+          onClick={onRetry}
+        >
           Coba Lagi
         </button>
       </section>
@@ -85,6 +108,23 @@ export function TaskList({
   if (tasks.length === 0) {
     return (
       <section className="card state-box state-empty">
+        <span className="state-icon-wrap state-icon-empty" aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="4" width="16" height="16" rx="3" />
+            <path d="M8 10h8" />
+            <path d="M8 14h5" />
+          </svg>
+        </span>
         <p className="state-title">
           {hasActiveFilters
             ? 'Tidak ada tugas yang cocok dengan filter'
@@ -98,7 +138,7 @@ export function TaskList({
         {hasActiveFilters ? (
           <button
             type="button"
-            className="btn btn-secondary"
+            className="btn btn-secondary btn-pill"
             onClick={onResetFilters}
           >
             Reset Filter
@@ -106,7 +146,7 @@ export function TaskList({
         ) : (
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-primary btn-pill"
             onClick={onCreateFirst}
           >
             Buat Tugas Pertama
@@ -118,7 +158,7 @@ export function TaskList({
 
   return (
     <section className="stack-md" aria-label="Daftar tugas">
-      <div className="task-summary-bar">
+      <div className="task-summary-bar tabular-nums">
         <span>
           Menampilkan <strong>{tasks.length}</strong> dari{' '}
           <strong>{meta.totalItems}</strong> tugas
@@ -134,7 +174,7 @@ export function TaskList({
               className={`card task-item task-status-${task.status}`}
             >
               <div className="task-item-main">
-                <div className="task-item-header">
+                <div className="task-item-top">
                   <h3
                     className={`task-title ${
                       task.status === 'done' ? 'task-title-done' : ''
@@ -142,27 +182,49 @@ export function TaskList({
                   >
                     {task.title}
                   </h3>
-                  <div className="task-badges">
-                    <span className={`badge badge-priority-${task.priority}`}>
-                      Prioritas: {PRIORITY_LABELS[task.priority]}
-                    </span>
-                    <span className="badge badge-category">
-                      {task.category ? task.category.name : 'Tanpa kategori'}
-                    </span>
-                  </div>
+                  <span
+                    className={`status-dot status-dot-${task.status}`}
+                    title={STATUS_LABELS[task.status]}
+                    aria-hidden="true"
+                  />
                 </div>
 
                 {task.description && (
                   <p className="task-description">{task.description}</p>
                 )}
 
+                <div className="task-badges">
+                  <span className={`badge badge-priority-${task.priority}`}>
+                    Prioritas: {PRIORITY_LABELS[task.priority]}
+                  </span>
+                  <span className="badge badge-category">
+                    {task.category ? task.category.name : 'Tanpa kategori'}
+                  </span>
+                </div>
+
                 <div className="task-meta">
                   <span className={`status-pill status-pill-${task.status}`}>
                     {STATUS_LABELS[task.status]}
                   </span>
                   {formattedDueDate && (
-                    <span className="task-due-date">
-                      Tenggat: {formattedDueDate}
+                    <span className="task-due-date tabular-nums">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="4" width="18" height="18" rx="3" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                      <span>Tenggat: {formattedDueDate}</span>
                     </span>
                   )}
                 </div>
@@ -170,10 +232,7 @@ export function TaskList({
 
               <div className="task-item-actions">
                 <div className="task-status-control">
-                  <label
-                    htmlFor={`status-${task.id}`}
-                    className="sr-only"
-                  >
+                  <label htmlFor={`status-${task.id}`} className="sr-only">
                     Ubah status untuk {task.title}
                   </label>
                   <select
@@ -190,20 +249,22 @@ export function TaskList({
                   </select>
                 </div>
 
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => onEdit(task)}
-                >
-                  Ubah
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-danger-outline btn-sm"
-                  onClick={() => onDeleteRequest(task)}
-                >
-                  Hapus
-                </button>
+                <div className="task-action-buttons">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm btn-pill"
+                    onClick={() => onEdit(task)}
+                  >
+                    Ubah
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger-outline btn-sm btn-pill"
+                    onClick={() => onDeleteRequest(task)}
+                  >
+                    Hapus
+                  </button>
+                </div>
               </div>
             </li>
           );
@@ -214,18 +275,18 @@ export function TaskList({
         <nav className="pagination" aria-label="Navigasi halaman tugas">
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-secondary btn-sm btn-pill"
             disabled={meta.page <= 1}
             onClick={() => onPageChange(meta.page - 1)}
           >
             Sebelumnya
           </button>
-          <span className="pagination-info">
+          <span className="pagination-info tabular-nums">
             Halaman {meta.page} dari {meta.totalPages}
           </span>
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-secondary btn-sm btn-pill"
             disabled={meta.page >= meta.totalPages}
             onClick={() => onPageChange(meta.page + 1)}
           >

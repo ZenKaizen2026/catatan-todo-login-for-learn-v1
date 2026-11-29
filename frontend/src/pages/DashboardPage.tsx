@@ -37,6 +37,19 @@ export function DashboardPage() {
     return null;
   }
 
+  const todoCount = tasksState.tasks.filter(
+    (task) => task.status === 'todo'
+  ).length;
+  const doingCount = tasksState.tasks.filter(
+    (task) => task.status === 'doing'
+  ).length;
+  const doneCount = tasksState.tasks.filter(
+    (task) => task.status === 'done'
+  ).length;
+  const visibleTotal = tasksState.tasks.length;
+  const completionPercent =
+    visibleTotal === 0 ? 0 : Math.round((doneCount / visibleTotal) * 100);
+
   function openCreateForm(): void {
     setEditingTask(null);
     setFormMode('create');
@@ -143,21 +156,123 @@ export function DashboardPage() {
         />
 
         <div className="dashboard-content stack-lg">
-          <div className="page-header">
-            <div>
-              <h2 className="page-title">Daftar Tugas</h2>
-              <p className="page-subtitle">
-                Atur prioritas, status, dan tenggat tugas pribadi Anda.
-              </p>
+          <section className="hero-card" aria-labelledby="dashboard-hero-title">
+            <div className="hero-top">
+              <div>
+                <p className="hero-greeting">Halo, {user.name}</p>
+                <h2 id="dashboard-hero-title" className="hero-title">
+                  Daftar Tugas
+                </h2>
+              </div>
+              <button
+                type="button"
+                className="btn btn-accent btn-pill"
+                onClick={openCreateForm}
+              >
+                + Buat Tugas
+              </button>
             </div>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={openCreateForm}
-            >
-              + Buat Tugas
-            </button>
-          </div>
+
+            <div className="hero-progress-block">
+              <div className="hero-progress-header">
+                <span className="hero-progress-label">
+                  Progres penyelesaian
+                </span>
+                <span className="hero-progress-percent tabular-nums">
+                  {completionPercent}%
+                </span>
+              </div>
+              <div
+                className="hero-progress-track"
+                role="progressbar"
+                aria-label="Progres penyelesaian tugas"
+                aria-valuenow={completionPercent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
+                <div
+                  className="hero-progress-fill"
+                  style={{ width: `${completionPercent}%` }}
+                />
+              </div>
+            </div>
+
+            <div className="hero-metrics" aria-label="Ringkasan status tugas">
+              <div className="hero-metric-item">
+                <span className="hero-metric-icon" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                  </svg>
+                </span>
+                <div>
+                  <span className="hero-metric-value tabular-nums">
+                    {todoCount}
+                  </span>
+                  <span className="hero-metric-label">Belum</span>
+                </div>
+              </div>
+
+              <div className="hero-metric-item">
+                <span className="hero-metric-icon" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </span>
+                <div>
+                  <span className="hero-metric-value tabular-nums">
+                    {doingCount}
+                  </span>
+                  <span className="hero-metric-label">Dikerjakan</span>
+                </div>
+              </div>
+
+              <div className="hero-metric-item">
+                <span className="hero-metric-icon" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m9 12.2 2 2 4-4.4" />
+                  </svg>
+                </span>
+                <div>
+                  <span className="hero-metric-value tabular-nums">
+                    {doneCount}
+                  </span>
+                  <span className="hero-metric-label">Selesai</span>
+                </div>
+              </div>
+            </div>
+          </section>
 
           {actionError && (
             <div className="alert alert-error" role="alert">
@@ -208,9 +323,7 @@ export function DashboardPage() {
       <ConfirmDialog
         isOpen={deleteTarget !== null}
         title={
-          deleteTarget?.type === 'task'
-            ? 'Hapus Tugas?'
-            : 'Hapus Kategori?'
+          deleteTarget?.type === 'task' ? 'Hapus Tugas?' : 'Hapus Kategori?'
         }
         message={
           deleteTarget?.type === 'task'

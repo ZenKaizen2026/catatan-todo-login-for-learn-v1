@@ -17,18 +17,39 @@ export function TaskFilters({
   onReset,
 }: TaskFiltersProps) {
   return (
-    <section className="card filters-card" aria-label="Pencarian dan filter tugas">
+    <section
+      className="card filters-card"
+      aria-label="Pencarian dan filter tugas"
+    >
       <div className="filters-grid">
         <div className="form-field filters-search">
           <label htmlFor="filter-search">Cari judul tugas</label>
-          <input
-            id="filter-search"
-            type="search"
-            className="input"
-            placeholder="Ketik kata kunci judul..."
-            value={filters.q}
-            onChange={(event) => onChange({ q: event.target.value })}
-          />
+          <div className="input-with-icon">
+            <span className="input-leading-icon" aria-hidden="true">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </span>
+            <input
+              id="filter-search"
+              type="search"
+              className="input input-has-icon"
+              placeholder="Ketik kata kunci judul..."
+              value={filters.q}
+              onChange={(event) => onChange({ q: event.target.value })}
+            />
+          </div>
         </div>
 
         <div className="form-field">
@@ -87,7 +108,7 @@ export function TaskFilters({
         <div className="filters-footer">
           <button
             type="button"
-            className="btn btn-ghost btn-sm"
+            className="btn btn-secondary btn-sm btn-pill"
             onClick={onReset}
           >
             Reset Filter

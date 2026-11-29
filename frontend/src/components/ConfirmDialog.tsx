@@ -64,9 +64,28 @@ export function ConfirmDialog({
         aria-describedby="confirm-dialog-desc"
         onClick={(event) => event.stopPropagation()}
       >
-        <h2 id="confirm-dialog-title" className="modal-title">
-          {title}
-        </h2>
+        <div className="modal-header-row">
+          <span className="modal-icon-danger" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10.3 3.9 1.8 18.1A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+            </svg>
+          </span>
+          <h2 id="confirm-dialog-title" className="modal-title">
+            {title}
+          </h2>
+        </div>
         <p id="confirm-dialog-desc" className="modal-message">
           {message}
         </p>

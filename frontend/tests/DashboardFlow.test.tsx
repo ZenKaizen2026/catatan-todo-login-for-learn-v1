@@ -98,4 +98,48 @@ describe('Alur Dashboard (CRUD Tugas & Kategori dengan Mock)', () => {
 
     expect(within(taskItem).getByText('Tanpa kategori')).toBeInTheDocument();
   });
+
+  it('menampilkan Hero Summary Card dengan progress bar dan metrik yang terbarui saat status berubah', async () => {
+    const user = userEvent.setup();
+    renderAuthenticatedDashboard();
+
+    await screen.findByText('Selesaikan laporan praktikum basis data');
+
+    expect(screen.getByText('Halo, Budi Santoso')).toBeInTheDocument();
+    const progressBar = screen.getByRole('progressbar', {
+      name: 'Progres penyelesaian tugas',
+    });
+    expect(progressBar).toHaveAttribute('aria-valuenow', '0');
+
+    const statusSelect = screen.getByLabelText(
+      'Ubah status untuk Selesaikan laporan praktikum basis data'
+    );
+    await user.selectOptions(statusSelect, 'done');
+
+    expect(
+      await screen.findByRole('progressbar', {
+        name: 'Progres penyelesaian tugas',
+      })
+    ).toHaveAttribute('aria-valuenow', '50');
+  });
+
+  it('memperbarui atribut aria-pressed saat pil kategori dipilih', async () => {
+    const user = userEvent.setup();
+    renderAuthenticatedDashboard();
+
+    await screen.findByText('Selesaikan laporan praktikum basis data');
+
+    const allCategoryBtn = screen.getByRole('button', {
+      name: 'Semua kategori',
+    });
+    const kuliahBtn = screen.getByRole('button', { name: /^Kuliah\b/i });
+
+    expect(allCategoryBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(kuliahBtn).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(kuliahBtn);
+
+    expect(kuliahBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(allCategoryBtn).toHaveAttribute('aria-pressed', 'false');
+  });
 });
