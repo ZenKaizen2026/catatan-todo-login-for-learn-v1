@@ -1,30 +1,37 @@
-# Laporan QA — Putaran 1
-**Verdict:** PERLU PERBAIKAN
+# Laporan QA — Putaran 2
+**Verdict:** LOLOS
 
-Tanggal audit: 2026-12-02 · Branch: `chore/qa` · Auditor: QA & Reviewer (fresh-context)
+Tanggal audit: 2026-12-02 · Branch: `chore/qa` · Auditor: QA & Reviewer (fresh-context) · Commit perbaikan diverifikasi: `69f1d56`
 
 ## Ringkasan hasil
 | Pemeriksaan | Hasil |
 |---|---|
-| 1. Build bersih (`docker compose`, migrasi, seed, build BE & FE) | **LOLOS** — PostgreSQL 16 (`catatan-todo-db`) healthy di `:5432`, `prisma migrate deploy` & `prisma:seed` sukses, `backend` (`tsc`) & `frontend` (`tsc --noEmit && vite build`) sukses. |
+| 1. Build bersih (`docker compose`, migrasi, seed, build BE & FE) | **LOLOS** — PostgreSQL 16 (`catatan-todo-db`) healthy di `:5432`, `prisma migrate deploy` (memuat `prisma.config.ts` tanpa warning deprecasi) & `prisma:seed` sukses, `backend` (`tsc`) & `frontend` (`tsc --noEmit && vite build`) sukses. |
 | 2. Lint dan typecheck (backend & frontend) | **LOLOS** — `npm run lint` dan `npm run typecheck` di `backend/` dan `frontend/` bersih (0 error, 0 warning). |
-| 3. Tes unit dan integrasi (Vitest) | **LOLOS** — `backend/`: 4 file, 16 tes lolos; `frontend/`: 3 file, 14 tes lolos. |
-| 4. Tes E2E (Playwright) | **LOLOS** — `frontend/tests/e2e/main-flow.spec.ts` (1 skenario penuh PRD §10 melawan Backend `:3000` + Frontend `:5173` `VITE_USE_MOCK=false` + PostgreSQL 16) lolos dalam 2,9 detik dengan 0 console error. |
-| 5. Kesesuaian kontrak `openapi.yaml` | **LOLOS** — Seluruh 14 endpoint (`GET /health`, `/api/auth/*`, `/api/tasks/*`, `/api/categories/*`) cocok dengan `docs/openapi.yaml` (path, method, field JSON `camelCase`, tipe data, status code 200/201/204/400/401/403/404/409/500, dan format error seragam). |
-| 6. Keamanan dasar | **GAGAL (PERLU PERBAIKAN)** — Kode aplikasi bersih (tidak ada `.env`/rahasia di repo, `bcryptjs` cost 10, `app.authenticate`, proteksi IDOR `403` vs `404`, validasi Zod, tanpa `$queryRawUnsafe`, tanpa `dangerouslySetInnerHTML`), tetapi `npm audit` menemukan kerentanan **CRITICAL** dan **HIGH** pada dependensi produksi `backend/` (`@fastify/jwt`/`fast-jwt`, `zod`, `prisma`) dan devDependencies `vitest`/`cross-spawn`. |
-| 7. Kualitas kode | **LOLOS (dengan catatan RENDAH)** — Tidak ada penggunaan `any` di `backend/src/` maupun `frontend/src/`, pesan error seragam dalam Bahasa Indonesia, tiga keadaan UI (`loading`, `error`, `kosong`) tersedia di `TaskList` dan `CategoryManager`. |
-| 8. Cakupan PRD (US-1 s.d. US-11 & out-of-scope) | **LOLOS** — Seluruh US-1 sampai US-11 berfungsi sesuai kriteria penerimaan; tidak ada fitur di luar lingkup PRD yang dikerjakan. |
+| 3. Tes unit dan integrasi (Vitest) | **LOLOS** — `backend/`: 4 file, 16/16 lolos (Vitest v5.1.2); `frontend/`: 3 file, 14/14 lolos (Vitest v5.1.2). |
+| 4. Tes E2E (Playwright) | **LOLOS** — `frontend/tests/e2e/main-flow.spec.ts` (1 skenario penuh PRD §10 melawan Backend `:3000` + Frontend `:5173` `VITE_USE_MOCK=false` + PostgreSQL 16) lolos dalam 10,8 detik dengan 0 console error setelah upgrade `@fastify/jwt` v10, `zod` v4, `prisma` v7, dan `vitest` v5. |
+| 5. Kesesuaian kontrak `openapi.yaml` | **LOLOS** — Seluruh 14 endpoint (`GET /health`, `/api/auth/*`, `/api/tasks/*`, `/api/categories/*`) cocok dengan `docs/openapi.yaml` (path, method, field JSON `camelCase`, tipe data, status code 200/201/204/400/401/403/404/409/500, dan format error seragam). Tidak ada perubahan pada `docs/openapi.yaml`. |
+| 6. Keamanan dasar | **LOLOS** — Tidak ada `.env`/rahasia di kode maupun riwayat Git, `bcryptjs` cost 10, `app.authenticate`, proteksi IDOR `403` vs `404`, validasi Zod v4, tanpa `$queryRawUnsafe`, tanpa `dangerouslySetInnerHTML`, serta `npm audit` dan `npm audit --omit=dev` di `backend/` dan `frontend/` menghasilkan **0 vulnerabilities**. |
+| 7. Kualitas kode | **LOLOS (1 catatan RENDAH)** — 0 penggunaan `any` di `backend/src/` maupun `frontend/src/`, pesan error seragam dalam Bahasa Indonesia, tiga keadaan UI (`loading`, `error`, `kosong`) tersedia di `TaskList` dan `CategoryManager`. |
+| 8. Cakupan PRD (US-1 s.d. US-11 & out-of-scope) | **LOLOS** — Seluruh US-1 sampai US-11 berjalan sesuai kriteria penerimaan; tidak ada fitur di luar lingkup PRD yang dikerjakan. |
 
 ## Temuan
+
+### Temuan terbuka
 | ID | Tingkat | Pemilik | Deskripsi | Cara mereproduksi | Saran |
 |---|---|---|---|---|---|
-| QA-01 | TINGGI | Backend | `npm audit --omit=dev` di `backend/` melaporkan **7 kerentanan (5 high, 2 critical)** pada dependensi produksi: `@fastify/jwt` (`^9.0.4` → `fast-jwt <=6.3.3`, **CRITICAL**, 10 advisory termasuk `GHSA-hm7r-c7qw-ghp6`, `GHSA-5hjw-83fp-phq9`, `GHSA-gmvf-9v4p-v8jc`), `zod` (`^3.24.2` < `4.6.6`, **HIGH** `GHSA-mrhx-c7xc-m3w5`), serta `prisma` (`6.19.x` → `@prisma/config` → `deepmerge-ts` & `effect`, **HIGH**). Selain itu `npm audit` penuh juga melaporkan `cross-spawn` (**CRITICAL** `GHSA-ghv9-86vm-4v8m`, dapat diperbaiki langsung tanpa breaking change). | Jalankan `cd backend; npm audit --omit=dev` dan `cd backend; npm audit`. | 1) Jalankan `npm audit fix` di `backend/` untuk menutup `cross-spawn` segera. 2) Upgrade `@fastify/jwt` ke `^10.x` (menutup seluruh advisory `fast-jwt` CRITICAL) dan verifikasi ulang tes `auth.test.ts`. 3) Evaluasi upgrade `zod` ke `^4.6.7` dan `prisma`/`@prisma/client` ke versi bebas advisory (atau koordinasikan dengan Koordinator jika memerlukan persetujuan breaking upgrade). |
-| QA-02 | SEDANG | Backend & Frontend | `npm audit` di `backend/` dan `frontend/` melaporkan kerentanan pada devDependency `vitest` (`^3.0.x` → `tinypool <=2.1.1` **CRITICAL** `GHSA-5gmw-xhrv-c9v3`, `GHSA-85c8-ppgw-ccpr` dan `@vitest/mocker <=4.1.11` **MODERATE**). Walau hanya `devDependencies` (tidak ikut bundle produksi; `frontend/` `npm audit --omit=dev` adalah 0 kerentanan), checklist QA mensyaratkan tidak ada kerentanan tinggi/kritis yang belum ditangani. | Jalankan `cd frontend; npm audit` dan `cd backend; npm audit`. | Upgrade `vitest` di `backend/` dan `frontend/` ke versi terbaru yang sudah menambal `tinypool` & `@vitest/mocker` (mis. `vitest@^5.1.2` atau versi stabil yang kompatibel dengan Vite/Node saat ini) lalu pastikan seluruh tes Vitest tetap lolos. |
 | QA-03 | RENDAH | Frontend | Ringkasan angka status (`Belum`, `Dikerjakan`, `Selesai`) dan `Progres penyelesaian (%)` pada kartu hero `frontend/src/pages/DashboardPage.tsx` dihitung dari `tasksState.tasks` (maksimal 10 item di halaman aktif / hasil filter), bukan total seluruh tugas pengguna. | Buat lebih dari 10 tugas sehingga muncul halaman 2, lalu lihat angka ringkasan di bagian hero dashboard. | Tambahkan keterangan halus (mis. "Halaman ini" / "Hasil filter") pada label progres, atau jadwalkan endpoint ringkasan agregat untuk v2. |
-| QA-04 | RENDAH | Backend | Peringatan deprecasi Prisma muncul di setiap eksekusi CLI/tes: `The configuration property package.json#prisma is deprecated and will be removed in Prisma 7`. | Jalankan `cd backend; npx prisma migrate deploy` atau `npm test`. | Pindahkan konfigurasi seed dari `package.json#prisma` ke `prisma.config.ts` saat upgrade Prisma atau di iterasi pemeliharaan berikutnya. |
+
+### Temuan yang telah ditutup pada Putaran 2 (commit `69f1d56`)
+| ID | Tingkat | Pemilik | Status | Ringkasan verifikasi |
+|---|---|---|---|---|
+| QA-01 | TINGGI | Backend | **TERTUTUP** | Upgrade `@fastify/jwt` v10 (`fast-jwt`), `zod` v4, `prisma` v7, dan penambalan `cross-spawn`. `npm audit` dan `npm audit --omit=dev` di `backend/` kini **0 vulnerabilities**; seluruh 16 tes integrasi dan E2E lolos. |
+| QA-02 | SEDANG | Backend & Frontend | **TERTUTUP** | Upgrade `vitest` ke v5.1.2 di `backend/` dan `frontend/`. `npm audit` penuh di kedua paket kini **0 vulnerabilities**; 16 tes backend dan 14 tes frontend lolos. |
+| QA-04 | RENDAH | Backend | **TERTUTUP** | Migrasi konfigurasi Prisma dari `package.json#prisma` ke `backend/prisma.config.ts`. Peringatan deprecasi tidak muncul lagi saat `prisma migrate deploy` maupun `vitest run`. |
 
 ## Yang sudah baik
+- **Respons perbaikan cepat dan bersih tanpa regresi:** Seluruh kerentanan dependensi CRITICAL/HIGH (`QA-01`, `QA-02`) dan deprecasi Prisma (`QA-04`) berhasil ditutup dalam 1 putaran perbaikan (`69f1d56`) tanpa melonggarkan satu pun tes atau mengubah kontrak `docs/openapi.yaml`.
 - **Kesesuaian kontrak API 100%:** Seluruh 14 endpoint backend dan klien API frontend (`frontend/src/api/*`, `frontend/src/types/api.ts`) konsisten penuh dengan `docs/openapi.yaml`, termasuk pemetaan status code `403 FORBIDDEN` vs `404 NOT_FOUND` (ADR-03) dan format error seragam `{ error: { code, message } }` (ADR-06).
-- **Keamanan aplikasi di level kode sangat solid:** Password di-hash memakai `bcryptjs` (salt rounds 10), seluruh input (`body`, `params`, `query`) divalidasi dengan Zod, semua endpoint privat dilindungi `app.authenticate`, kepemilikan resource diverifikasi di layer service (`task.service.ts`, `category.service.ts`), tidak ada raw SQL berbahaya (`$queryRawUnsafe`), tidak ada `dangerouslySetInnerHTML`, dan tidak ada file `.env` atau rahasia yang ikut ter-commit di seluruh riwayat Git.
-- **Pencegahan N+1 berjalan sesuai arsitektur:** `GET /api/tasks` menggunakan Prisma `include` tunggal untuk relasi kategori dan `GET /api/categories` menggunakan `_count` tanpa query di dalam loop.
-- **Kualitas kode & pengalaman pengguna (UX) rapi:** TypeScript `strict` tanpa satu pun `any`, lint bersih di kedua lapisan, tiga keadaan UI (`loading`, `error`, `kosong`) hadir di `TaskList` dan `CategoryManager`, dialog konfirmasi hapus (`ConfirmDialog`) mendukung keyboard (`Escape`), dan seluruh alur E2E Playwright (daftar → logout → login → buat kategori → buat tugas → ubah status maju & mundur + reload → cari & filter → hapus tugas → hapus kategori sambil menjaga tugas tetap ada tanpa kategori → logout) berjalan mulus tanpa satu pun console error.
+- **Keamanan berlapis solid:** Password di-hash dengan `bcryptjs` (cost 10), input divalidasi Zod di sisi server, seluruh endpoint privat dilindungi `app.authenticate`, kepemilikan resource dicek di layer service, bebas raw SQL berbahaya & `dangerouslySetInnerHTML`, 0 rahasia di Git, dan 0 kerentanan `npm audit`.
+- **Pencegahan N+1 berjalan sesuai arsitektur:** `GET /api/tasks` memakai Prisma `include` tunggal dan `GET /api/categories` memakai `_count`.
+- **Kualitas kode & E2E terverifikasi penuh:** TypeScript `strict` tanpa `any`, lint bersih, tiga keadaan UI (`loading`, `error`, `kosong`) lengkap, serta tes E2E Playwright memverifikasi seluruh alur PRD §10 secara nyata terhadap PostgreSQL 16 tanpa console error.

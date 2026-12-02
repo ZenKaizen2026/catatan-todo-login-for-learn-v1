@@ -2,7 +2,7 @@
 
 Proyek: Catatan & To-do dengan Login (Proyek #1 — For Learn)
 Folder: `Web/catatan-todo-login-for-learn-v1`
-Fase saat ini: Fase 5 (Putaran Perbaikan QA 1 / 3 — Menambal QA-01 & QA-02)
+Fase saat ini: Gate 2 (Fase 5 & 6 selesai — Menunggu persetujuan merge manusia)
 Putaran perbaikan QA: 1 / 3
 Gate 1: disetujui (2026-11-25) · Gate 2: belum
 
@@ -14,8 +14,8 @@ Gate 1: disetujui (2026-11-25) · Gate 2: belum
 | T04 | Implementasi backend | Backend | DONE | 14 endpoint REST API, migrasi Prisma + seed, validasi Zod, lint/typecheck/build/16 tes Vitest lolos di `feat/backend` (`b19bab0`) |
 | T05 | Implementasi frontend (mock) | Frontend | DONE | React + Vite + TS strict + Design System Soft Nordic (`docs/DESIGN_SYSTEM.md`), lint/typecheck/build/14 tes Vitest lolos di `feat/frontend` (`61197a7`) |
 | T06 | Integrasi | Backend + Frontend | DONE | Branch `feat/backend` & `feat/frontend` digabung di `feat/integration`, mock dialihkan ke API asli (`VITE_USE_MOCK=false`), alur E2E live (login → buat kategori → buat tugas → ubah status → reload cek PostgreSQL → hapus → logout) terverifikasi lulus tanpa console error |
-| T07 | Audit QA | QA & Reviewer | REVIEW | Putaran 1 selesai (`docs/QA_REPORT.md`): Verdict **PERLU PERBAIKAN** — 7/8 checklist lolos (termasuk E2E Playwright 1/1), tetapi `npm audit` menemukan temuan TINGGI (QA-01: `@fastify/jwt`/`fast-jwt`, `zod`, `prisma`, `cross-spawn`) & SEDANG (QA-02: `vitest`/`tinypool`) |
-| T08 | Review + Pull Request | QA & Reviewer | TODO | Setelah T07 LOLOS |
+| T07 | Audit QA | QA & Reviewer | DONE | Putaran 2 selesai (`docs/QA_REPORT.md`): Verdict **LOLOS** — 8/8 checklist lulus (0 kerentanan `npm audit`, 16 tes BE + 14 tes FE + 1 tes E2E Playwright lulus, hanya 1 temuan RENDAH QA-03) |
+| T08 | Review + Pull Request | QA & Reviewer | DONE | Ringkasan PR lengkap ditulis di `docs/PR_SUMMARY.md` (`chore/qa` → `main`); `gh` CLI belum terpasang di mesin lokal sehingga pembuatan PR web diserahkan via Koordinator untuk Gate 2 |
 | T09 | README + deploy | Koordinator | TODO | Setelah Gate 2 |
 
 ## Log keputusan
