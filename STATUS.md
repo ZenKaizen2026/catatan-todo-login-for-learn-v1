@@ -2,7 +2,7 @@
 
 Proyek: Catatan & To-do dengan Login (Proyek #1 — For Learn)
 Folder: `Web/catatan-todo-login-for-learn-v1`
-Fase saat ini: Fase 4 (Selesai — Siap masuk Fase 5 Audit QA)
+Fase saat ini: Fase 5 (Audit QA — Putaran 1 sedang dijalankan di branch chore/qa)
 Putaran perbaikan QA: 0 / 3
 Gate 1: disetujui (2026-11-25) · Gate 2: belum
 
@@ -14,7 +14,7 @@ Gate 1: disetujui (2026-11-25) · Gate 2: belum
 | T04 | Implementasi backend | Backend | DONE | 14 endpoint REST API, migrasi Prisma + seed, validasi Zod, lint/typecheck/build/16 tes Vitest lolos di `feat/backend` (`b19bab0`) |
 | T05 | Implementasi frontend (mock) | Frontend | DONE | React + Vite + TS strict + Design System Soft Nordic (`docs/DESIGN_SYSTEM.md`), lint/typecheck/build/14 tes Vitest lolos di `feat/frontend` (`61197a7`) |
 | T06 | Integrasi | Backend + Frontend | DONE | Branch `feat/backend` & `feat/frontend` digabung di `feat/integration`, mock dialihkan ke API asli (`VITE_USE_MOCK=false`), alur E2E live (login → buat kategori → buat tugas → ubah status → reload cek PostgreSQL → hapus → logout) terverifikasi lulus tanpa console error |
-| T07 | Audit QA | QA & Reviewer | TODO | Setelah T06 |
+| T07 | Audit QA | QA & Reviewer | REVIEW | Putaran 1 selesai (`docs/QA_REPORT.md`): Verdict **PERLU PERBAIKAN** — 7/8 checklist lolos (termasuk E2E Playwright 1/1), tetapi `npm audit` menemukan temuan TINGGI (QA-01: `@fastify/jwt`/`fast-jwt`, `zod`, `prisma`, `cross-spawn`) & SEDANG (QA-02: `vitest`/`tinypool`) |
 | T08 | Review + Pull Request | QA & Reviewer | TODO | Setelah T07 LOLOS |
 | T09 | README + deploy | Koordinator | TODO | Setelah Gate 2 |
 
