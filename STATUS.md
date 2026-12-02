@@ -2,8 +2,8 @@
 
 Proyek: Catatan & To-do dengan Login (Proyek #1 — For Learn)
 Folder: `Web/catatan-todo-login-for-learn-v1`
-Fase saat ini: Fase 5 (Audit QA — Putaran 1 sedang dijalankan di branch chore/qa)
-Putaran perbaikan QA: 0 / 3
+Fase saat ini: Fase 5 (Putaran Perbaikan QA 1 / 3 — Menambal QA-01 & QA-02)
+Putaran perbaikan QA: 1 / 3
 Gate 1: disetujui (2026-11-25) · Gate 2: belum
 
 | ID | Tugas | Pemilik | Status | Catatan |

@@ -1,11 +1,11 @@
 import { z } from 'zod';
 
 export const taskStatusSchema = z.enum(['todo', 'doing', 'done'], {
-  errorMap: () => ({ message: 'Status tugas harus salah satu dari: todo, doing, done.' }),
+  error: 'Status tugas harus salah satu dari: todo, doing, done.',
 });
 
 export const taskPrioritySchema = z.enum(['rendah', 'sedang', 'tinggi'], {
-  errorMap: () => ({ message: 'Prioritas tugas harus salah satu dari: rendah, sedang, tinggi.' }),
+  error: 'Prioritas tugas harus salah satu dari: rendah, sedang, tinggi.',
 });
 
 export const taskIdParamSchema = z.object({
@@ -14,12 +14,12 @@ export const taskIdParamSchema = z.object({
 
 export const listTasksQuerySchema = z.object({
   page: z.coerce
-    .number({ invalid_type_error: 'Parameter page harus berupa angka.' })
+    .number({ error: 'Parameter page harus berupa angka.' })
     .int('Parameter page harus berupa bilangan bulat.')
     .min(1, 'Parameter page minimal 1.')
     .default(1),
   limit: z.coerce
-    .number({ invalid_type_error: 'Parameter limit harus berupa angka.' })
+    .number({ error: 'Parameter limit harus berupa angka.' })
     .int('Parameter limit harus berupa bilangan bulat.')
     .min(1, 'Parameter limit minimal 1.')
     .max(50, 'Parameter limit maksimal 50.')
@@ -36,7 +36,7 @@ const isoDateTimeSchema = z
 
 export const createTaskSchema = z.object({
   title: z
-    .string({ required_error: 'Judul tugas wajib diisi.' })
+    .string({ error: 'Judul tugas wajib diisi.' })
     .trim()
     .min(1, 'Judul tugas wajib diisi (1 sampai 120 karakter).')
     .max(120, 'Judul tugas maksimal 120 karakter.'),

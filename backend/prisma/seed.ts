@@ -1,8 +1,15 @@
 import 'dotenv/config';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, TaskPriority, TaskStatus } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 
-const prisma = new PrismaClient();
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error('DATABASE_URL wajib diisi untuk menjalankan seed.');
+}
+
+const adapter = new PrismaPg({ connectionString });
+const prisma = new PrismaClient({ adapter });
 
 const DEMO_USER_EMAIL = 'demo@contoh.id';
 const DEMO_USER_NAME = 'Budi Demo';
