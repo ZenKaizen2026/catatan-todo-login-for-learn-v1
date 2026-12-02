@@ -1,0 +1,164 @@
+# Catatan & To-do dengan Login (Proyek #1 — v1.0)
+
+Aplikasi web **full-stack** untuk mencatat dan mengelola tugas harian pribadi secara aman. Dibangun sebagai proyek fondasi belajar menggunakan alur kerja industri (*PRD → Arsitektur & Kontrak OpenAPI → Implementasi Paralel → Integrasi → Audit QA → Review → Rilis*).
+
+---
+
+## Fitur Utama
+
+1. **F1 — Autentikasi Pengguna (`US-1` s.d. `US-4`)**
+   - Pendaftaran akun baru (email unik, password minimal 8 karakter di-hash dengan `bcryptjs`), login, logout, dan penanganan sesi kedaluwarsa otomatis (`401` → redirect ke `/login` dengan pesan jelas).
+2. **F2 — Pengelolaan Tugas (`US-5` s.d. `US-9`)**
+   - CRUD tugas lengkap (judul, deskripsi opsional, prioritas `rendah`/`sedang`/`tinggi`, status `todo`/`doing`/`done`, tenggat opsional, kategori opsional).
+   - Pencarian judul, filter berdasarkan status/prioritas/kategori, dan pagination bawaan 10 item per halaman (urutan terbaru).
+   - Dialog konfirmasi sebelum menghapus tugas dan isolasi kepemilikan data di sisi server (`403 Forbidden` jika mengakses data milik pengguna lain).
+3. **F3 — Kategori Pribadi (`US-10`, `US-11`)**
+   - CRUD kategori unik per pengguna (case-insensitive) lengkap dengan jumlah tugas (`taskCount`).
+   - Menghapus kategori **tidak** menghapus tugas di dalamnya — tugas berubah menjadi *"Tanpa kategori"* (`ON DELETE SET NULL`).
+4. **Antarmuka & UX (`Soft Nordic Productivity`)**
+   - Hero Summary Card dengan progress bar penyelesaian, pil kategori berbadge, grid kartu Bento 2 kolom (responsif 375px–1440px), 3 keadaan data wajib (*memuat*, *error + coba lagi*, *kosong*), dan aksesibilitas keyboard.
+
+---
+
+## Stack Teknologi
+
+| Lapisan | Teknologi |
+|---|---|
+| Bahasa | TypeScript (`strict`, tanpa `any`) |
+| Frontend | React 19 + Vite 6 + React Router |
+| Backend | Node.js + Fastify 5 + `@fastify/jwt` v10 + `@fastify/cors` |
+| Database & ORM | PostgreSQL 16 (Docker) + Prisma 7 (`@prisma/adapter-pg`) |
+| Validasi | Zod v4 |
+| Pengujian | Vitest v5 (unit & integrasi) + Playwright (E2E) |
+| Infrastruktur & CI | Docker Compose (lokal) + GitHub Actions (`.github/workflows/ci.yml`) |
+
+---
+
+## Struktur Repositori
+
+```text
+.
+├── docker-compose.yml        # PostgreSQL 16 lokal
+├── STATUS.md                 # Papan progres & log keputusan proyek
+├── docs/
+│   ├── PRD.md                # Spesifikasi produk & user stories (US-1..US-11)
+│   ├── ARCHITECTURE.md       # Diagram sistem, ERD, struktur folder, dan ADR
+│   ├── DESIGN_SYSTEM.md      # Token warna, tipografi, dan prototipe Soft Nordic
+│   ├── openapi.yaml          # Kontrak REST API (14 endpoint, sumber kebenaran)
+│   ├── QA_REPORT.md          # Laporan audit QA Putaran 2 (Verdict: LOLOS)
+│   └── PR_SUMMARY.md         # Ringkasan review & Pull Request
+├── backend/                  # REST API Fastify + Prisma + Vitest
+└── frontend/                 # Web App React + Vite + Vitest + Playwright E2E
+```
+
+---
+
+## Cara Menjalankan Secara Lokal
+
+### Prasyarat
+- **Node.js** `>= 20` dan **npm**
+- **Docker Desktop** (untuk menjalankan PostgreSQL 16)
+
+### 1. Salin repositori & nyalakan PostgreSQL
+```bash
+git clone https://github.com/ZenKaizen2026/catatan-todo-login-for-learn-v1.git
+cd catatan-todo-login-for-learn-v1
+docker compose up -d --wait
+```
+
+### 2. Siapkan & jalankan Backend (port `3000`)
+```bash
+cd backend
+cp .env.example .env
+npm install
+npx prisma generate
+npx prisma migrate deploy
+npm run prisma:seed
+npm run dev
+```
+*(Di Windows PowerShell, ganti `cp` dengan `Copy-Item .env.example .env`. Pastikan mengubah `JWT_SECRET` di `backend/.env` untuk lingkungan produksi.)*
+
+Akun demo hasil seed:
+- **Email:** `demo@contoh.id`
+- **Password:** `password123`
+
+### 3. Siapkan & jalankan Frontend (port `5173`)
+Buka terminal baru dari root proyek:
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
+Buka browser ke **`http://localhost:5173`**.
+
+*(Tips: jika ingin menjalankan Frontend tanpa Backend menggunakan data mock lokal, ubah `VITE_USE_MOCK="true"` di `frontend/.env` lalu login dengan `budi@contoh.id` / `rahasia123`.)*
+
+---
+
+## Cara Menjalankan Pemeriksaan & Tes
+
+### Backend (`backend/`)
+```bash
+npm run lint        # ESLint
+npm run typecheck   # TypeScript strict check
+npm test            # 16 tes integrasi Vitest (butuh PostgreSQL Docker aktif)
+npm run build       # Kompilasi TypeScript ke dist/
+npm audit           # Audit keamanan dependensi
+```
+
+### Frontend (`frontend/`)
+```bash
+npm run lint        # ESLint
+npm run typecheck   # TypeScript strict check
+npm test            # 14 tes komponen Vitest (menggunakan mode mock terisolasi)
+npm run build       # Build produksi Vite ke dist/
+npm audit           # Audit keamanan dependensi
+```
+
+### Tes End-to-End Playwright (`frontend/`)
+Pastikan PostgreSQL Docker, Backend (`:3000`), dan Frontend (`:5173`, `VITE_USE_MOCK="false"`) sedang berjalan, lalu jalankan:
+```bash
+cd frontend
+npm run test:e2e
+```
+
+---
+
+## Keputusan Teknis Penting (Ringkasan ADR)
+
+Detail lengkap tersedia di [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md):
+1. **Stateless JWT (1 jam) tanpa Refresh Token:** Memudahkan pembelajaran alur autentikasi & skenario sesi kedaluwarsa (`US-4`). Password di-hash dengan `bcryptjs` (cost 10).
+2. **Penyimpanan Token di `localStorage`:** Transparan di DevTools dan bertahan saat refresh; risiko XSS dimitigasi dengan melarang `dangerouslySetInnerHTML`, escaping bawaan React, token berumur pendek, dan CORS ketat.
+3. **`403 Forbidden` vs `404 Not Found`:** Mengembalikan `403` saat ID valid tetapi milik pengguna lain, dan `404` saat ID tidak ada (selaras dengan tujuan belajar membedakan status HTTP; memakai UUID v4).
+4. **Hard Delete dengan Konfirmasi:** Menjaga query tetap bersih dan menghindari bentrok constraint unik kategori.
+5. **Format Error Seragam & Anti-N+1:** Seluruh error dikembalikan dalam `{ "error": { "code", "message" } }` oleh `errorHandler.ts`; daftar tugas & kategori memakai Prisma `include` dan `_count`.
+
+---
+
+## Panduan Deploy Produksi (Ringkas)
+
+1. **Database (PostgreSQL 16):**
+   - Sediakan instance PostgreSQL terkelola (misalnya Neon, Supabase, atau Railway) dan salin `DATABASE_URL`.
+2. **Backend (Node.js / Fastify — misal Railway, Render, atau Fly.io):**
+   - Atur root directory ke `backend/`.
+   - **Build command:** `npm ci && npx prisma generate && npm run build`
+   - **Release/Migration command:** `npx prisma migrate deploy`
+   - **Start command:** `npm start`
+   - **Environment variables wajib:**
+     - `PORT` (disediakan platform)
+     - `DATABASE_URL` (URL PostgreSQL produksi)
+     - `JWT_SECRET` (string acak kuat minimal 32 karakter — **wajib diganti dari nilai lokal**)
+     - `JWT_EXPIRES_IN="1h"`
+     - `CORS_ORIGIN` (URL domain Frontend produksi, misal `https://catatan-todo.vercel.app`)
+3. **Frontend (Static SPA React — misal Vercel, Netlify, atau Cloudflare Pages):**
+   - Atur root directory ke `frontend/`.
+   - **Build command:** `npm ci && npm run build`
+   - **Output directory:** `dist`
+   - **Environment variables:**
+     - `VITE_API_BASE_URL` (URL publik Backend produksi)
+     - `VITE_USE_MOCK="false"`
+   - Aktifkan *SPA rewrite* (`/* → /index.html`) agar route `/login` dan `/register` tidak 404 saat di-refresh.
+4. **Verifikasi pasca-deploy:**
+   - Cek `GET <BACKEND_URL>/health` mengembalikan `200 { "status": "ok", "database": "connected" }`.
+   - Uji daftar akun, login, buat kategori, buat tugas, refresh halaman, hapus, dan logout di URL produksi.

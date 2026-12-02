@@ -2,9 +2,9 @@
 
 Proyek: Catatan & To-do dengan Login (Proyek #1 — For Learn)
 Folder: `Web/catatan-todo-login-for-learn-v1`
-Fase saat ini: Gate 2 (Fase 5 & 6 selesai — Menunggu persetujuan merge manusia)
+Fase saat ini: Selesai — v1.0 dirilis ke branch `main` (Fase 0–7 tuntas)
 Putaran perbaikan QA: 1 / 3
-Gate 1: disetujui (2026-11-25) · Gate 2: belum
+Gate 1: disetujui (2026-11-25) · Gate 2: disetujui (2026-12-02)
 
 | ID | Tugas | Pemilik | Status | Catatan |
 |---|---|---|---|---|
@@ -13,10 +13,10 @@ Gate 1: disetujui (2026-11-25) · Gate 2: belum
 | T03 | Setup repo, Docker, CI | Koordinator | DONE | Repo Git, branch (`feat/backend`, `feat/frontend`), `docker-compose.yml`, `.env.example`, `.gitignore`, dan CI selesai; `docker compose up -d` terverifikasi menjalankan `catatan-todo-db` (PostgreSQL 16) dalam status `healthy` |
 | T04 | Implementasi backend | Backend | DONE | 14 endpoint REST API, migrasi Prisma + seed, validasi Zod, lint/typecheck/build/16 tes Vitest lolos di `feat/backend` (`b19bab0`) |
 | T05 | Implementasi frontend (mock) | Frontend | DONE | React + Vite + TS strict + Design System Soft Nordic (`docs/DESIGN_SYSTEM.md`), lint/typecheck/build/14 tes Vitest lolos di `feat/frontend` (`61197a7`) |
-| T06 | Integrasi | Backend + Frontend | DONE | Branch `feat/backend` & `feat/frontend` digabung di `feat/integration`, mock dialihkan ke API asli (`VITE_USE_MOCK=false`), alur E2E live (login → buat kategori → buat tugas → ubah status → reload cek PostgreSQL → hapus → logout) terverifikasi lulus tanpa console error |
-| T07 | Audit QA | QA & Reviewer | DONE | Putaran 2 selesai (`docs/QA_REPORT.md`): Verdict **LOLOS** — 8/8 checklist lulus (0 kerentanan `npm audit`, 16 tes BE + 14 tes FE + 1 tes E2E Playwright lulus, hanya 1 temuan RENDAH QA-03) |
-| T08 | Review + Pull Request | QA & Reviewer | DONE | Ringkasan PR lengkap ditulis di `docs/PR_SUMMARY.md` (`chore/qa` → `main`); `gh` CLI belum terpasang di mesin lokal sehingga pembuatan PR web diserahkan via Koordinator untuk Gate 2 |
-| T09 | README + deploy | Koordinator | TODO | Setelah Gate 2 |
+| T06 | Integrasi | Backend + Frontend | DONE | Branch `feat/backend` & `feat/frontend` digabung di `feat/integration`, mock dialihkan ke API asli (`VITE_USE_MOCK=false`), alur E2E live terverifikasi lulus tanpa console error |
+| T07 | Audit QA | QA & Reviewer | DONE | Audit Putaran 2 di `chore/qa` **LOLOS** (8/8 checklist, 0 vulnerabilities `npm audit`, 16/16 BE + 14/14 FE + 1/1 Playwright E2E); lihat `docs/QA_REPORT.md` |
+| T08 | Review + Pull Request | QA & Reviewer | DONE | Ringkasan PR lengkap di `docs/PR_SUMMARY.md`; 0 temuan TINGGI/SEDANG, 1 temuan RENDAH (`QA-03`) dicatat |
+| T09 | README + deploy | Koordinator | DONE | Merge ke `main`, `README.md` lengkap (fitur, stack, cara menjalankan, tes, ADR, panduan deploy), dan di-push ke GitHub |
 
 ## Log keputusan
 - **2026-11-24:** Proyek #1 dimulai dalam mode belajar bertahap (tidak langsung full multi-agent paralel dalam satu hari). Folder proyek dibuat di `Web/catatan-todo-login-for-learn-v0` (akhiran `v0` menandakan Fase 0).
@@ -26,3 +26,5 @@ Gate 1: disetujui (2026-11-25) · Gate 2: belum
 - **2026-11-26:** Docker Desktop (v29.9.3 / Compose v5.7.1) aktif. `docker compose up -d --wait` berhasil menjalankan container `catatan-todo-db` (`postgres:16-alpine`) dalam status **healthy** di port `5432`. **Fase 2 (`T03`) resmi DONE.**
 - **2026-11-29:** Design System Soft Nordic (`docs/DESIGN_SYSTEM.md`) disusun dari `inspirasi-desaignsystem.gif` + `ui-ux-pro-max` dan diterapkan penuh pada `frontend/`.
 - **2026-12-02:** Masuk **Fase 4 (`T06`)** di branch `feat/integration`: menggabungkan `feat/backend` + `feat/frontend` dan mengalihkan `frontend` dari mock ke API asli (`VITE_USE_MOCK=false`).
+- **2026-12-02:** Audit QA Putaran 1 (`chore/qa`) menemukan `QA-01` & `QA-02` dari `npm audit`. Putaran Perbaikan `1 / 3` disetujui dan menambal seluruh kerentanan (`npm audit` = 0 vulnerabilities di `backend/` & `frontend/`). Audit QA Putaran 2 resmi **LOLOS** (8/8 checklist).
+- **2026-12-02:** **Gate 2 DISETUJUI** oleh Manusia. Branch `chore/qa` di-merge ke `main`, `README.md` + panduan deploy ditambahkan, dan `main` di-push ke GitHub. **Proyek v1.0 selesai (T01–T09 DONE).**
