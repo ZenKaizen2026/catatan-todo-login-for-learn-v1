@@ -2,7 +2,7 @@
 
 Seluruh perubahan penting pada proyek **Catatan & To-do dengan Login** dicatat di file ini.
 
-Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.0.0/) dan penomoran versi mengacu pada [Semantic Versioning](https://semver.org/).
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengacu pada [Semantic Versioning](https://semver.org/).
 
 ---
 
