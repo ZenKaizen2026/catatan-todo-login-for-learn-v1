@@ -1,6 +1,7 @@
 # Catatan & To-do dengan Login (Proyek #1 — v1.0)
 
 [![CI](https://github.com/ZenKaizen2026/catatan-todo-login-for-learn-v1/actions/workflows/ci.yml/badge.svg)](https://github.com/ZenKaizen2026/catatan-todo-login-for-learn-v1/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Live Demo:** [catatan-todo-frontend.vercel.app](https://catatan-todo-frontend.vercel.app)
 
@@ -47,7 +48,9 @@ Aplikasi web **full-stack** untuk mencatat dan mengelola tugas harian pribadi se
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/ci.yml      # Pipeline CI (lint, typecheck, test backend & frontend)
 ├── .env.example              # Contoh variabel lingkungan PostgreSQL lokal
+├── CHANGELOG.md              # Catatan perubahan tiap rilis proyek
 ├── CONTRIBUTING.md           # Panduan alur kontribusi, kode, desain, dan cek wajib
+├── LICENSE                   # Lisensi MIT proyek
 ├── docker-compose.yml        # PostgreSQL 16 lokal
 ├── STATUS.md                 # Papan progres & log keputusan proyek
 ├── docs/
@@ -178,3 +181,9 @@ Detail lengkap tersedia di [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md):
 ## Berkontribusi
 
 Silakan baca [`CONTRIBUTING.md`](CONTRIBUTING.md) untuk aturan penamaan branch (`feat/`, `chore/`, `fix/`), format *Conventional Commits*, standar TypeScript & Zod, serta daftar pemeriksaan wajib sebelum membuka Pull Request.
+
+---
+
+## Lisensi
+
+Proyek ini dirilis di bawah lisensi [MIT](LICENSE).
