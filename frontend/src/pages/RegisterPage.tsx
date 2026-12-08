@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { getErrorMessage } from '../api/client';
+import { PasswordInput } from '../components/PasswordInput';
 import { useAuth } from '../hooks/useAuth';
 
 export function RegisterPage() {
@@ -134,10 +135,8 @@ export function RegisterPage() {
 
             <div className="form-field">
               <label htmlFor="register-password">Password</label>
-              <input
+              <PasswordInput
                 id="register-password"
-                type="password"
-                className="input"
                 autoComplete="new-password"
                 minLength={8}
                 maxLength={100}
