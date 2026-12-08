@@ -28,7 +28,7 @@ export function PasswordInput({
         type="button"
         className="password-toggle-btn"
         onClick={() => setIsVisible((prev) => !prev)}
-        aria-label={isVisible ? 'Sembunyikan password' : 'Tampilkan password'}
+        aria-label={isVisible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
         aria-pressed={isVisible}
         disabled={disabled}
       >

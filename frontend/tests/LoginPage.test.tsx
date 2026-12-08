@@ -92,7 +92,7 @@ describe('LoginPage & Autentikasi', () => {
     expect(passwordInput).toHaveAttribute('type', 'password');
 
     const showButton = screen.getByRole('button', {
-      name: 'Tampilkan password',
+      name: 'Tampilkan kata sandi',
     });
     expect(showButton).toHaveAttribute('aria-pressed', 'false');
 
@@ -101,7 +101,7 @@ describe('LoginPage & Autentikasi', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 
     const hideButton = screen.getByRole('button', {
-      name: 'Sembunyikan password',
+      name: 'Sembunyikan kata sandi',
     });
     expect(hideButton).toHaveAttribute('aria-pressed', 'true');
 
@@ -121,12 +121,12 @@ describe('LoginPage & Autentikasi', () => {
     expect(passwordInput).toHaveAttribute('type', 'password');
 
     await user.click(
-      screen.getByRole('button', { name: 'Tampilkan password' })
+      screen.getByRole('button', { name: 'Tampilkan kata sandi' })
     );
     expect(passwordInput).toHaveAttribute('type', 'text');
 
     await user.click(
-      screen.getByRole('button', { name: 'Sembunyikan password' })
+      screen.getByRole('button', { name: 'Sembunyikan kata sandi' })
     );
     expect(passwordInput).toHaveAttribute('type', 'password');
   });
