@@ -31,7 +31,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Check backend project
         id: check_backend
@@ -46,6 +46,8 @@ jobs:
       - name: Install dependencies
         if: steps.check_backend.outputs.exists == 'true'
         working-directory: backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/catatan_todo_test?schema=public
         run: npm ci
 
       - name: Lint
@@ -78,7 +80,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Check frontend project
         id: check_frontend

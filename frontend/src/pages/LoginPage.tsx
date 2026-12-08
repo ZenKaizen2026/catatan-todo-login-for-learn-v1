@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { getErrorMessage, isMockMode } from '../api/client';
+import { PasswordInput } from '../components/PasswordInput';
 import { useAuth } from '../hooks/useAuth';
 
 export function LoginPage() {
@@ -107,10 +108,8 @@ export function LoginPage() {
 
             <div className="form-field">
               <label htmlFor="login-password">Password</label>
-              <input
+              <PasswordInput
                 id="login-password"
-                type="password"
-                className="input"
                 autoComplete="current-password"
                 required
                 placeholder="Masukkan password Anda"

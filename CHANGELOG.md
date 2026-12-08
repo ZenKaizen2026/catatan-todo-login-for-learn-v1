@@ -12,6 +12,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pe
 - Panduan kontribusi (`CONTRIBUTING.md`), template laporan bug (`.github/ISSUE_TEMPLATE/bug_report.md`), template permintaan fitur (`.github/ISSUE_TEMPLATE/feature_request.md`), dan template Pull Request (`.github/PULL_REQUEST_TEMPLATE.md`) melalui PR #1.
 - Badge status GitHub Actions CI, tautan *Live Demo* (`https://catatan-todo-frontend.vercel.app`), pembaruan pohon struktur repositori, dan bagian *Berkontribusi* di `README.md` melalui PR #2.
 - File lisensi MIT (`LICENSE`), badge lisensi, dan bagian *Lisensi* di `README.md`.
+- Tombol toggle tampilkan/sembunyikan kata sandi (`PasswordInput`) pada halaman `/login` dan `/register`.
 
 ---
 

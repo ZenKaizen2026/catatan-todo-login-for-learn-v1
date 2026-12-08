@@ -79,4 +79,55 @@ describe('LoginPage & Autentikasi', () => {
       'Sesi Anda telah berakhir. Silakan login kembali.'
     );
   });
+
+  it('dapat menampilkan dan menyembunyikan password di halaman login tanpa mengirim form', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/login']}>
+        <AppRoutes />
+      </MemoryRouter>
+    );
+
+    const passwordInput = screen.getByLabelText('Password');
+    expect(passwordInput).toHaveAttribute('type', 'password');
+
+    const showButton = screen.getByRole('button', {
+      name: 'Tampilkan kata sandi',
+    });
+    expect(showButton).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(showButton);
+    expect(passwordInput).toHaveAttribute('type', 'text');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+
+    const hideButton = screen.getByRole('button', {
+      name: 'Sembunyikan kata sandi',
+    });
+    expect(hideButton).toHaveAttribute('aria-pressed', 'true');
+
+    await user.click(hideButton);
+    expect(passwordInput).toHaveAttribute('type', 'password');
+  });
+
+  it('dapat menampilkan dan menyembunyikan password di halaman daftar', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/register']}>
+        <AppRoutes />
+      </MemoryRouter>
+    );
+
+    const passwordInput = screen.getByLabelText('Password');
+    expect(passwordInput).toHaveAttribute('type', 'password');
+
+    await user.click(
+      screen.getByRole('button', { name: 'Tampilkan kata sandi' })
+    );
+    expect(passwordInput).toHaveAttribute('type', 'text');
+
+    await user.click(
+      screen.getByRole('button', { name: 'Sembunyikan kata sandi' })
+    );
+    expect(passwordInput).toHaveAttribute('type', 'password');
+  });
 });
