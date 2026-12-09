@@ -514,6 +514,26 @@ a {
   color: var(--color-text);
 }
 
+.not-found-code {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+  border: 1px solid var(--color-warning-border);
+  margin-bottom: 0.75rem;
+}
+
+.not-found-description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.94rem;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
 /* Forms & Controls */
 .form-field {
   display: flex;
@@ -659,6 +679,7 @@ a {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.9rem;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-soft),
     border-color var(--duration-fast) var(--ease-soft),
@@ -1322,6 +1343,14 @@ a {
 
   .task-action-buttons {
     justify-content: flex-end;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+  }
+
+  .not-found-actions .btn {
+    width: 100%;
   }
 }
 
