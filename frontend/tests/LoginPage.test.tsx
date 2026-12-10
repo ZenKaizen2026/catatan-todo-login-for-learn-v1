@@ -6,7 +6,7 @@ import { AppRoutes } from '../src/App';
 import { setAccessToken } from '../src/api/client';
 
 describe('LoginPage & Autentikasi', () => {
-  it('menampilkan error validasi sisi klien jika email atau password kosong', async () => {
+  it('menampilkan error validasi inline per-field jika email atau password tidak valid', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={['/login']}>
@@ -14,16 +14,22 @@ describe('LoginPage & Autentikasi', () => {
       </MemoryRouter>
     );
 
-    await user.click(screen.getByRole('button', { name: 'Masuk' }));
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Masukkan alamat email yang valid.'
-    );
+    const emailInput = screen.getByLabelText('Email');
+    const passwordInput = screen.getByLabelText('Password');
 
-    await user.type(screen.getByLabelText('Email'), 'budi@contoh.id');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Password wajib diisi.'
-    );
+
+    expect(emailInput).toHaveAttribute('aria-invalid', 'true');
+    expect(emailInput).toHaveAccessibleDescription('Format email tidak valid.');
+    expect(passwordInput).toHaveAttribute('aria-invalid', 'true');
+    expect(passwordInput).toHaveAccessibleDescription('Password wajib diisi.');
+
+    await user.type(emailInput, 'budi@contoh.id');
+    expect(emailInput).toHaveAttribute('aria-invalid', 'false');
+    expect(
+      screen.queryByText('Format email tidak valid.')
+    ).not.toBeInTheDocument();
+    expect(passwordInput).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('menampilkan pesan error generik saat kredensial salah', async () => {
@@ -129,5 +135,37 @@ describe('LoginPage & Autentikasi', () => {
       screen.getByRole('button', { name: 'Sembunyikan kata sandi' })
     );
     expect(passwordInput).toHaveAttribute('type', 'password');
+  });
+
+  it('menampilkan error validasi inline per-field pada halaman daftar dan menghapusnya saat diubah', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/register']}>
+        <AppRoutes />
+      </MemoryRouter>
+    );
+
+    const nameInput = screen.getByLabelText('Nama lengkap');
+    const emailInput = screen.getByLabelText('Email');
+    const passwordInput = screen.getByLabelText('Password');
+
+    await user.click(screen.getByRole('button', { name: 'Daftar' }));
+
+    expect(nameInput).toHaveAttribute('aria-invalid', 'true');
+    expect(nameInput).toHaveAccessibleDescription(
+      'Nama wajib diisi (1 sampai 100 karakter).'
+    );
+    expect(emailInput).toHaveAttribute('aria-invalid', 'true');
+    expect(emailInput).toHaveAccessibleDescription('Format email tidak valid.');
+    expect(passwordInput).toHaveAttribute('aria-invalid', 'true');
+    expect(passwordInput).toHaveAccessibleDescription(
+      'Password minimal 8 karakter.'
+    );
+
+    await user.type(nameInput, 'Budi Santoso');
+    expect(nameInput).toHaveAttribute('aria-invalid', 'false');
+    expect(
+      screen.queryByText('Nama wajib diisi (1 sampai 100 karakter).')
+    ).not.toBeInTheDocument();
   });
 });
