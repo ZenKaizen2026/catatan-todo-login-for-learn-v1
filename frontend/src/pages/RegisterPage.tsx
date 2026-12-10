@@ -3,6 +3,12 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { getErrorMessage } from '../api/client';
 import { PasswordInput } from '../components/PasswordInput';
 import { useAuth } from '../hooks/useAuth';
+import {
+  registerSchema,
+  validateWithSchema,
+  type FieldErrors,
+  type RegisterInput,
+} from '../schemas/auth.schema';
 
 export function RegisterPage() {
   const navigate = useNavigate();
@@ -11,6 +17,9 @@ export function RegisterPage() {
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors<RegisterInput>>(
+    {}
+  );
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -22,35 +31,20 @@ export function RegisterPage() {
     event.preventDefault();
     setError(null);
 
-    const trimmedName = name.trim();
-    if (trimmedName.length < 1 || trimmedName.length > 100) {
-      setError('Nama wajib diisi (1 sampai 100 karakter).');
+    const validation = validateWithSchema(registerSchema, {
+      name,
+      email,
+      password,
+    });
+    if (!validation.success) {
+      setFieldErrors(validation.fieldErrors);
       return;
     }
 
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail || !trimmedEmail.includes('@')) {
-      setError('Masukkan alamat email yang valid.');
-      return;
-    }
-
-    if (password.length < 8) {
-      setError('Password minimal 8 karakter.');
-      return;
-    }
-
-    if (password.length > 100) {
-      setError('Password maksimal 100 karakter.');
-      return;
-    }
-
+    setFieldErrors({});
     setIsSubmitting(true);
     try {
-      await register({
-        name: trimmedName,
-        email: trimmedEmail,
-        password,
-      });
+      await register(validation.data);
       navigate('/', { replace: true });
     } catch (err) {
       setError(getErrorMessage(err, 'Pendaftaran gagal. Silakan coba lagi.'));
@@ -106,15 +100,33 @@ export function RegisterPage() {
               <input
                 id="register-name"
                 type="text"
-                className="input"
+                className={fieldErrors.name ? 'input input-error' : 'input'}
                 autoComplete="name"
                 maxLength={100}
                 required
                 placeholder="Contoh: Budi Santoso"
                 value={name}
-                onChange={(event) => setName(event.target.value)}
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={
+                  fieldErrors.name ? 'register-name-error' : undefined
+                }
+                onChange={(event) => {
+                  setName(event.target.value);
+                  if (fieldErrors.name) {
+                    setFieldErrors((prev) => ({ ...prev, name: undefined }));
+                  }
+                }}
                 disabled={isSubmitting}
               />
+              {fieldErrors.name && (
+                <p
+                  id="register-name-error"
+                  className="field-error"
+                  aria-live="polite"
+                >
+                  {fieldErrors.name}
+                </p>
+              )}
             </div>
 
             <div className="form-field">
@@ -122,31 +134,76 @@ export function RegisterPage() {
               <input
                 id="register-email"
                 type="email"
-                className="input"
+                className={fieldErrors.email ? 'input input-error' : 'input'}
                 autoComplete="email"
                 maxLength={255}
                 required
                 placeholder="nama@contoh.id"
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={
+                  fieldErrors.email ? 'register-email-error' : undefined
+                }
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  if (fieldErrors.email) {
+                    setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                  }
+                }}
                 disabled={isSubmitting}
               />
+              {fieldErrors.email && (
+                <p
+                  id="register-email-error"
+                  className="field-error"
+                  aria-live="polite"
+                >
+                  {fieldErrors.email}
+                </p>
+              )}
             </div>
 
             <div className="form-field">
               <label htmlFor="register-password">Password</label>
               <PasswordInput
                 id="register-password"
+                className={fieldErrors.password ? 'input-error' : undefined}
                 autoComplete="new-password"
                 minLength={8}
                 maxLength={100}
                 required
                 placeholder="Minimal 8 karakter"
                 value={password}
-                onChange={(event) => setPassword(event.target.value)}
+                aria-invalid={Boolean(fieldErrors.password)}
+                aria-describedby={
+                  fieldErrors.password
+                    ? 'register-password-error'
+                    : 'register-password-hint'
+                }
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  if (fieldErrors.password) {
+                    setFieldErrors((prev) => ({
+                      ...prev,
+                      password: undefined,
+                    }));
+                  }
+                }}
                 disabled={isSubmitting}
               />
-              <span className="field-hint">Gunakan minimal 8 karakter.</span>
+              {fieldErrors.password ? (
+                <p
+                  id="register-password-error"
+                  className="field-error"
+                  aria-live="polite"
+                >
+                  {fieldErrors.password}
+                </p>
+              ) : (
+                <span id="register-password-hint" className="field-hint">
+                  Gunakan minimal 8 karakter.
+                </span>
+              )}
             </div>
 
             <button

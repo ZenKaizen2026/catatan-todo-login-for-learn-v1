@@ -3,6 +3,12 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { getErrorMessage, isMockMode } from '../api/client';
 import { PasswordInput } from '../components/PasswordInput';
 import { useAuth } from '../hooks/useAuth';
+import {
+  loginSchema,
+  validateWithSchema,
+  type FieldErrors,
+  type LoginInput,
+} from '../schemas/auth.schema';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -11,6 +17,7 @@ export function LoginPage() {
 
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors<LoginInput>>({});
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -23,20 +30,16 @@ export function LoginPage() {
     setError(null);
     clearSessionMessage();
 
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail || !trimmedEmail.includes('@')) {
-      setError('Masukkan alamat email yang valid.');
+    const validation = validateWithSchema(loginSchema, { email, password });
+    if (!validation.success) {
+      setFieldErrors(validation.fieldErrors);
       return;
     }
 
-    if (!password) {
-      setError('Password wajib diisi.');
-      return;
-    }
-
+    setFieldErrors({});
     setIsSubmitting(true);
     try {
-      await login({ email: trimmedEmail, password });
+      await login(validation.data);
       navigate('/', { replace: true });
     } catch (err) {
       setError(getErrorMessage(err, 'Login gagal. Silakan coba lagi.'));
@@ -96,27 +99,64 @@ export function LoginPage() {
               <input
                 id="login-email"
                 type="email"
-                className="input"
+                className={fieldErrors.email ? 'input input-error' : 'input'}
                 autoComplete="email"
                 required
                 placeholder="nama@contoh.id"
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={
+                  fieldErrors.email ? 'login-email-error' : undefined
+                }
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  if (fieldErrors.email) {
+                    setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                  }
+                }}
                 disabled={isSubmitting}
               />
+              {fieldErrors.email && (
+                <p
+                  id="login-email-error"
+                  className="field-error"
+                  aria-live="polite"
+                >
+                  {fieldErrors.email}
+                </p>
+              )}
             </div>
 
             <div className="form-field">
               <label htmlFor="login-password">Password</label>
               <PasswordInput
                 id="login-password"
+                className={fieldErrors.password ? 'input-error' : undefined}
                 autoComplete="current-password"
                 required
                 placeholder="Masukkan password Anda"
                 value={password}
-                onChange={(event) => setPassword(event.target.value)}
+                aria-invalid={Boolean(fieldErrors.password)}
+                aria-describedby={
+                  fieldErrors.password ? 'login-password-error' : undefined
+                }
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  if (fieldErrors.password) {
+                    setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                  }
+                }}
                 disabled={isSubmitting}
               />
+              {fieldErrors.password && (
+                <p
+                  id="login-password-error"
+                  className="field-error"
+                  aria-live="polite"
+                >
+                  {fieldErrors.password}
+                </p>
+              )}
             </div>
 
             <button
