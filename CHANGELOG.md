@@ -13,6 +13,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pe
 - Badge status GitHub Actions CI, tautan *Live Demo* (`https://catatan-todo-frontend.vercel.app`), pembaruan pohon struktur repositori, dan bagian *Berkontribusi* di `README.md` melalui PR #2.
 - File lisensi MIT (`LICENSE`), badge lisensi, dan bagian *Lisensi* di `README.md`.
 - Tombol toggle tampilkan/sembunyikan kata sandi (`PasswordInput`) pada halaman `/login` dan `/register`.
+- Halaman 404 (`NotFoundPage`) untuk rute yang tidak dikenal dengan tautan navigasi sesuai status login.
 - Validasi Zod inline per-field pada form `/login` dan `/register` yang selaras dengan skema backend.
 
 ---
