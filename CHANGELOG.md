@@ -16,6 +16,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pe
 - Halaman 404 (`NotFoundPage`) untuk rute yang tidak dikenal dengan tautan navigasi sesuai status login.
 - Validasi Zod inline per-field pada form `/login` dan `/register` yang selaras dengan skema backend.
 
+### Changed & Tested
+- Ekstraksi helper `validateWithSchema` ke modul bersama (`frontend/src/schemas/validate.ts`) serta penambahan unit test untuk `api/client` dan `CategoryManager`.
+
 ---
 
 ## [1.0.0] - 2026-12-02
