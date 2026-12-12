@@ -57,6 +57,7 @@ Aplikasi web **full-stack** untuk mencatat dan mengelola tugas harian pribadi se
 │   ├── PRD.md                # Spesifikasi produk & user stories (US-1..US-11)
 │   ├── ARCHITECTURE.md       # Diagram sistem, ERD, struktur folder, dan ADR
 │   ├── DESIGN_SYSTEM.md      # Token warna, tipografi, dan prototipe Soft Nordic
+│   ├── BELAJAR_AUTH_ZOD.md   # Catatan belajar alur Auth, JWT, & Zod untuk pemula
 │   ├── openapi.yaml          # Kontrak REST API (14 endpoint, sumber kebenaran)
 │   ├── QA_REPORT.md          # Laporan audit QA Putaran 2 (Verdict: LOLOS)
 │   └── PR_SUMMARY.md         # Ringkasan review & Pull Request
