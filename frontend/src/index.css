@@ -653,9 +653,21 @@ a {
   min-height: 88px;
 }
 
+.field-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
 .field-hint {
   font-size: 0.78rem;
   color: var(--color-text-muted);
+}
+
+.field-meta .field-hint {
+  margin-left: auto;
 }
 
 .field-error {
