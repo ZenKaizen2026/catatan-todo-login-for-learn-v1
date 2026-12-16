@@ -142,4 +142,28 @@ describe('Alur Dashboard (CRUD Tugas & Kategori dengan Mock)', () => {
     expect(kuliahBtn).toHaveAttribute('aria-pressed', 'true');
     expect(allCategoryBtn).toHaveAttribute('aria-pressed', 'false');
   });
+
+  it('memfokuskan tombol Batal saat dialog hapus terbuka dan mengembalikan fokus ke pemicu saat Escape', async () => {
+    const user = userEvent.setup();
+    renderAuthenticatedDashboard();
+
+    const targetTitle = 'Selesaikan laporan praktikum basis data';
+    await screen.findByText(targetTitle);
+
+    const taskItem = screen.getByText(targetTitle).closest('li');
+    expect(taskItem).not.toBeNull();
+    if (!taskItem) return;
+
+    const deleteButton = within(taskItem).getByRole('button', {
+      name: 'Hapus',
+    });
+    await user.click(deleteButton);
+
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('button', { name: 'Batal' })).toHaveFocus();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(deleteButton).toHaveFocus();
+  });
 });
