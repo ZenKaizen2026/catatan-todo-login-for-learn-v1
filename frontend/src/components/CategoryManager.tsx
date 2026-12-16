@@ -82,15 +82,18 @@ export function CategoryManager({
     event.preventDefault();
     setEditError(null);
 
-    const trimmed = editingName.trim();
-    if (trimmed.length < 1 || trimmed.length > 50) {
-      setEditError('Nama kategori wajib diisi (1 sampai 50 karakter).');
+    const validation = validateCategoryForm(editingName);
+    if (!validation.success) {
+      setEditError(
+        validation.fieldErrors.name ??
+          'Nama kategori wajib diisi (1 sampai 50 karakter).'
+      );
       return;
     }
 
     setIsSavingEdit(true);
     try {
-      await onUpdate(id, trimmed);
+      await onUpdate(id, validation.data.name);
       cancelEdit();
     } catch (err) {
       setEditError(
@@ -231,14 +234,29 @@ export function CategoryManager({
                     <input
                       id={`edit-category-${category.id}`}
                       type="text"
-                      className="input input-sm"
+                      className={
+                        editError ? 'input input-sm input-error' : 'input input-sm'
+                      }
                       maxLength={50}
                       value={editingName}
-                      onChange={(event) => setEditingName(event.target.value)}
+                      aria-invalid={Boolean(editError)}
+                      aria-describedby={
+                        editError ? `edit-category-error-${category.id}` : undefined
+                      }
+                      onChange={(event) => {
+                        setEditingName(event.target.value);
+                        if (editError) {
+                          setEditError(null);
+                        }
+                      }}
                       disabled={isSavingEdit}
                     />
                     {editError && (
-                      <p className="field-error" role="alert">
+                      <p
+                        id={`edit-category-error-${category.id}`}
+                        className="field-error"
+                        role="alert"
+                      >
                         {editError}
                       </p>
                     )}
