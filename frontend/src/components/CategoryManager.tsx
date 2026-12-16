@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { getErrorMessage } from '../api/client';
+import { validateCategoryForm } from '../schemas/category.schema';
 import type { Category } from '../types/api';
 
 interface CategoryManagerProps {
@@ -40,15 +41,18 @@ export function CategoryManager({
     event.preventDefault();
     setFormError(null);
 
-    const trimmed = newName.trim();
-    if (trimmed.length < 1 || trimmed.length > 50) {
-      setFormError('Nama kategori wajib diisi (1 sampai 50 karakter).');
+    const validation = validateCategoryForm(newName);
+    if (!validation.success) {
+      setFormError(
+        validation.fieldErrors.name ??
+          'Nama kategori wajib diisi (1 sampai 50 karakter).'
+      );
       return;
     }
 
     setIsCreating(true);
     try {
-      await onCreate(trimmed);
+      await onCreate(validation.data.name);
       setNewName('');
     } catch (err) {
       setFormError(
@@ -132,11 +136,22 @@ export function CategoryManager({
           <input
             id="new-category-name"
             type="text"
-            className="input input-surface"
+            className={
+              formError
+                ? 'input input-surface input-error'
+                : 'input input-surface'
+            }
             maxLength={50}
             placeholder="Tambah kategori baru..."
             value={newName}
-            onChange={(event) => setNewName(event.target.value)}
+            aria-invalid={Boolean(formError)}
+            aria-describedby={formError ? 'new-category-error' : undefined}
+            onChange={(event) => {
+              setNewName(event.target.value);
+              if (formError) {
+                setFormError(null);
+              }
+            }}
             disabled={isCreating}
           />
           <button
@@ -149,7 +164,11 @@ export function CategoryManager({
         </form>
 
         {formError && (
-          <div className="alert alert-error alert-sm" role="alert">
+          <div
+            id="new-category-error"
+            className="alert alert-error alert-sm"
+            role="alert"
+          >
             {formError}
           </div>
         )}
