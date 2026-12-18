@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 
 interface ConfirmDialogProps {
   isOpen: boolean;
@@ -21,26 +22,16 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const cancelButtonRef = useRef<HTMLButtonElement | null>(null);
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    cancelButtonRef.current?.focus();
-
-    function handleKeyDown(event: KeyboardEvent): void {
-      if (event.key === 'Escape' && !isSubmitting) {
-        onCancel();
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, isSubmitting, onCancel]);
+  useModalFocusTrap({
+    isOpen,
+    containerRef: dialogRef,
+    initialFocusRef: cancelButtonRef,
+    onEscape: onCancel,
+    isEscapeDisabled: isSubmitting,
+  });
 
   if (!isOpen) {
     return null;
@@ -57,9 +48,11 @@ export function ConfirmDialog({
       }}
     >
       <div
+        ref={dialogRef}
         className="modal-card"
         role="dialog"
         aria-modal="true"
+        aria-busy={isSubmitting}
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-desc"
         onClick={(event) => event.stopPropagation()}
