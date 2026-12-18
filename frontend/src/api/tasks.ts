@@ -14,7 +14,7 @@ import {
   mockUpdateTask,
 } from './mock/store';
 
-function buildTaskQueryString(params: TaskQueryParams): string {
+export function buildTaskQueryString(params: TaskQueryParams): string {
   const searchParams = new URLSearchParams();
   if (params.page !== undefined) {
     searchParams.set('page', String(params.page));
