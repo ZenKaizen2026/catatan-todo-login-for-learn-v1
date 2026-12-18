@@ -1,5 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { getErrorMessage } from '../api/client';
+import {
+  isoToLocalDateTimeInput,
+  localDateTimeInputToIso,
+  validateTaskForm,
+  type TaskFormFieldErrors,
+} from '../schemas/task.schema';
 import type {
   Category,
   CreateTaskRequest,
@@ -16,34 +22,6 @@ interface TaskFormProps {
   onSubmitCreate: (payload: CreateTaskRequest) => Promise<void>;
   onSubmitUpdate: (id: string, payload: UpdateTaskRequest) => Promise<void>;
   onCancel: () => void;
-}
-
-function isoToLocalDateTimeInput(isoString: string | null): string {
-  if (!isoString) {
-    return '';
-  }
-  const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) {
-    return '';
-  }
-  const pad = (value: number): string => String(value).padStart(2, '0');
-  const year = date.getFullYear();
-  const month = pad(date.getMonth() + 1);
-  const day = pad(date.getDate());
-  const hours = pad(date.getHours());
-  const minutes = pad(date.getMinutes());
-  return `${year}-${month}-${day}T${hours}:${minutes}`;
-}
-
-function localDateTimeInputToIso(inputValue: string): string | null {
-  if (!inputValue.trim()) {
-    return null;
-  }
-  const parsed = new Date(inputValue);
-  if (Number.isNaN(parsed.getTime())) {
-    return null;
-  }
-  return parsed.toISOString();
 }
 
 export function TaskForm({
@@ -70,6 +48,7 @@ export function TaskForm({
   const [categoryId, setCategoryId] = useState<string>(
     initialTask?.categoryId ?? ''
   );
+  const [fieldErrors, setFieldErrors] = useState<TaskFormFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -80,6 +59,7 @@ export function TaskForm({
     setStatus(initialTask?.status ?? 'todo');
     setDueDate(isoToLocalDateTimeInput(initialTask?.dueDate ?? null));
     setCategoryId(initialTask?.categoryId ?? '');
+    setFieldErrors({});
     setFormError(null);
   }, [initialTask, mode]);
 
@@ -87,23 +67,23 @@ export function TaskForm({
     event.preventDefault();
     setFormError(null);
 
-    const trimmedTitle = title.trim();
-    if (trimmedTitle.length < 1 || trimmedTitle.length > 120) {
-      setFormError('Judul tugas wajib diisi (1 sampai 120 karakter).');
+    const validation = validateTaskForm({
+      title,
+      description,
+      priority,
+      status,
+      dueDate,
+      categoryId,
+    });
+    if (!validation.success) {
+      setFieldErrors(validation.fieldErrors);
       return;
     }
 
-    const trimmedDescription = description.trim();
-    if (trimmedDescription.length > 1000) {
-      setFormError('Deskripsi maksimal 1000 karakter.');
-      return;
-    }
-
-    const isoDueDate = localDateTimeInputToIso(dueDate);
-    if (dueDate.trim() && !isoDueDate) {
-      setFormError('Format tanggal tenggat tidak valid.');
-      return;
-    }
+    setFieldErrors({});
+    const trimmedTitle = validation.data.title;
+    const trimmedDescription = validation.data.description;
+    const isoDueDate = localDateTimeInputToIso(validation.data.dueDate);
 
     setIsSubmitting(true);
     try {
@@ -111,18 +91,18 @@ export function TaskForm({
         await onSubmitCreate({
           title: trimmedTitle,
           description: trimmedDescription ? trimmedDescription : null,
-          priority,
+          priority: validation.data.priority,
           dueDate: isoDueDate,
-          categoryId: categoryId || null,
+          categoryId: validation.data.categoryId || null,
         });
       } else if (initialTask) {
         await onSubmitUpdate(initialTask.id, {
           title: trimmedTitle,
           description: trimmedDescription ? trimmedDescription : null,
-          status,
-          priority,
+          status: validation.data.status,
+          priority: validation.data.priority,
           dueDate: isoDueDate,
-          categoryId: categoryId || null,
+          categoryId: validation.data.categoryId || null,
         });
       }
     } catch (err) {
@@ -189,34 +169,77 @@ export function TaskForm({
           <input
             id="task-title"
             type="text"
-            className="input"
+            className={fieldErrors.title ? 'input input-error' : 'input'}
             maxLength={120}
             required
             placeholder="Contoh: Selesaikan laporan praktikum"
             value={title}
-            onChange={(event) => setTitle(event.target.value)}
+            aria-invalid={Boolean(fieldErrors.title)}
+            aria-describedby={
+              fieldErrors.title ? 'task-title-error' : 'task-title-hint'
+            }
+            onChange={(event) => {
+              setTitle(event.target.value);
+              if (fieldErrors.title) {
+                setFieldErrors((prev) => ({ ...prev, title: undefined }));
+              }
+            }}
             disabled={isSubmitting}
           />
-          <span className="field-hint tabular-nums">
-            {title.trim().length}/120 karakter
-          </span>
+          <div className="field-meta">
+            {fieldErrors.title && (
+              <p id="task-title-error" className="field-error" role="alert">
+                {fieldErrors.title}
+              </p>
+            )}
+            <span id="task-title-hint" className="field-hint tabular-nums">
+              {title.trim().length}/120 karakter
+            </span>
+          </div>
         </div>
 
         <div className="form-field">
           <label htmlFor="task-description">Deskripsi (opsional)</label>
           <textarea
             id="task-description"
-            className="textarea"
+            className={
+              fieldErrors.description ? 'textarea input-error' : 'textarea'
+            }
             rows={3}
             maxLength={1000}
             placeholder="Tambahkan catatan atau rincian tugas..."
             value={description}
-            onChange={(event) => setDescription(event.target.value)}
+            aria-invalid={Boolean(fieldErrors.description)}
+            aria-describedby={
+              fieldErrors.description
+                ? 'task-description-error'
+                : 'task-description-hint'
+            }
+            onChange={(event) => {
+              setDescription(event.target.value);
+              if (fieldErrors.description) {
+                setFieldErrors((prev) => ({ ...prev, description: undefined }));
+              }
+            }}
             disabled={isSubmitting}
           />
-          <span className="field-hint tabular-nums">
-            {description.trim().length}/1000 karakter
-          </span>
+          <div className="field-meta">
+            {fieldErrors.description && (
+              <p
+                id="task-description-error"
+                className="field-error"
+                aria-live="polite"
+              >
+                {fieldErrors.description}
+              </p>
+            )}
+            <span
+              id="task-description-hint"
+              className="field-hint tabular-nums"
+            >
+              {description.trim().length}/1000 karakter
+            </span>
+          </div>
         </div>
 
         <div className="form-row">
@@ -277,11 +300,29 @@ export function TaskForm({
             <input
               id="task-due-date"
               type="datetime-local"
-              className="input"
+              className={fieldErrors.dueDate ? 'input input-error' : 'input'}
               value={dueDate}
-              onChange={(event) => setDueDate(event.target.value)}
+              aria-invalid={Boolean(fieldErrors.dueDate)}
+              aria-describedby={
+                fieldErrors.dueDate ? 'task-due-date-error' : undefined
+              }
+              onChange={(event) => {
+                setDueDate(event.target.value);
+                if (fieldErrors.dueDate) {
+                  setFieldErrors((prev) => ({ ...prev, dueDate: undefined }));
+                }
+              }}
               disabled={isSubmitting}
             />
+            {fieldErrors.dueDate && (
+              <p
+                id="task-due-date-error"
+                className="field-error"
+                aria-live="polite"
+              >
+                {fieldErrors.dueDate}
+              </p>
+            )}
           </div>
         </div>
 
