@@ -15,9 +15,13 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pe
 - Tombol toggle tampilkan/sembunyikan kata sandi (`PasswordInput`) pada halaman `/login` dan `/register`.
 - Halaman 404 (`NotFoundPage`) untuk rute yang tidak dikenal dengan tautan navigasi sesuai status login.
 - Validasi Zod inline per-field pada form `/login` dan `/register` yang selaras dengan skema backend.
+- Validasi Zod inline per-field pada `TaskForm` (PR #12) dan `CategoryManager` tambah/ubah (PR #14) dengan pesan selaras skema backend.
+- Hook aksesibilitas `useModalFocusTrap` (*focus trap*, *scroll-lock*, `Escape`, pemulihan fokus) dan `aria-busy` pada `ConfirmDialog` (PR #13).
+- Dokumentasi & catatan belajar: `docs/BELAJAR_AUTH_ZOD.md`, `docs/BELAJAR_CRUD_DATABASE.md`, `docs/CHECKLIST_GITHUB_FASE1.md`, `docs/CHECKLIST_A11Y_LIGHTHOUSE.md`, dan pembaruan `README.md` (PR #9, #10, #11).
 
 ### Changed & Tested
-- Ekstraksi helper `validateWithSchema` ke modul bersama (`frontend/src/schemas/validate.ts`) serta penambahan unit test untuk `api/client` dan `CategoryManager`.
+- Ekstraksi helper `validateWithSchema` ke modul bersama (`frontend/src/schemas/validate.ts`) serta penambahan unit test untuk `api/client` dan `CategoryManager` (PR #8).
+- Ekspor `buildTaskQueryString` serta penambahan unit test untuk `api/tasks`, `TaskFilters`, `Layout`, `useTasks`, `useCategories`, `useModalFocusTrap`, dan `ConfirmDialog` (PR #13, #15).
 
 ---
 

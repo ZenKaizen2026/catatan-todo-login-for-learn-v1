@@ -14,14 +14,14 @@ Aplikasi web **full-stack** untuk mencatat dan mengelola tugas harian pribadi se
 1. **F1 — Autentikasi Pengguna (`US-1` s.d. `US-4`)**
    - Pendaftaran akun baru (email unik, password minimal 8 karakter di-hash dengan `bcryptjs`), login, logout, toggle tampilkan/sembunyikan kata sandi (`PasswordInput`), validasi Zod inline per-field di Frontend & Backend, dan penanganan sesi kedaluwarsa otomatis (`401` → redirect ke `/login` dengan pesan jelas).
 2. **F2 — Pengelolaan Tugas (`US-5` s.d. `US-9`)**
-   - CRUD tugas lengkap (judul, deskripsi opsional, prioritas `rendah`/`sedang`/`tinggi`, status `todo`/`doing`/`done`, tenggat opsional, kategori opsional).
+   - CRUD tugas lengkap (judul, deskripsi opsional, prioritas `rendah`/`sedang`/`tinggi`, status `todo`/`doing`/`done`, tenggat opsional, kategori opsional) dengan validasi Zod inline per-field di Frontend & Backend.
    - Pencarian judul, filter berdasarkan status/prioritas/kategori, dan pagination bawaan 10 item per halaman (urutan terbaru).
-   - Dialog konfirmasi sebelum menghapus tugas dan isolasi kepemilikan data di sisi server (`403 Forbidden` jika mengakses data milik pengguna lain).
+   - Dialog konfirmasi aksesibel (*focus trap* & pemulihan fokus keyboard) sebelum menghapus tugas serta isolasi kepemilikan data di sisi server (`403 Forbidden` jika mengakses data milik pengguna lain).
 3. **F3 — Kategori Pribadi (`US-10`, `US-11`)**
-   - CRUD kategori unik per pengguna (case-insensitive) lengkap dengan jumlah tugas (`taskCount`).
+   - CRUD kategori unik per pengguna (case-insensitive) dengan validasi Zod inline serta jumlah tugas (`taskCount`).
    - Menghapus kategori **tidak** menghapus tugas di dalamnya — tugas berubah menjadi *"Tanpa kategori"* (`ON DELETE SET NULL`).
 4. **Antarmuka & UX (`Soft Nordic Productivity`)**
-   - Hero Summary Card dengan progress bar penyelesaian, pil kategori berbadge, grid kartu Bento 2 kolom (responsif 320px–1440px), halaman 404 ramah untuk rute tidak dikenal, 3 keadaan data wajib (*memuat*, *error + coba lagi*, *kosong*), dan aksesibilitas keyboard.
+   - Hero Summary Card dengan progress bar penyelesaian, pil kategori berbadge, grid kartu Bento 2 kolom (responsif 320px–1440px), halaman 404 ramah untuk rute tidak dikenal, 3 keadaan data wajib (*memuat*, *error + coba lagi*, *kosong*), dan aksesibilitas keyboard (`Tab` trap & `Escape` di modal).
 
 ---
 
@@ -58,6 +58,9 @@ Aplikasi web **full-stack** untuk mencatat dan mengelola tugas harian pribadi se
 │   ├── ARCHITECTURE.md       # Diagram sistem, ERD, struktur folder, dan ADR
 │   ├── DESIGN_SYSTEM.md      # Token warna, tipografi, dan prototipe Soft Nordic
 │   ├── BELAJAR_AUTH_ZOD.md   # Catatan belajar alur Auth, JWT, & Zod untuk pemula
+│   ├── BELAJAR_CRUD_DATABASE.md # Catatan belajar CRUD Tugas, Kategori, & PostgreSQL
+│   ├── CHECKLIST_A11Y_LIGHTHOUSE.md # Panduan audit aksesibilitas & Lighthouse Fase 2
+│   ├── CHECKLIST_GITHUB_FASE1.md    # Panduan Milestone, Projects, & Branch Protection
 │   ├── openapi.yaml          # Kontrak REST API (14 endpoint, sumber kebenaran)
 │   ├── QA_REPORT.md          # Laporan audit QA Putaran 2 (Verdict: LOLOS)
 │   └── PR_SUMMARY.md         # Ringkasan review & Pull Request
