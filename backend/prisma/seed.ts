@@ -11,9 +11,9 @@ if (!connectionString) {
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
-const DEMO_USER_EMAIL = 'demo@contoh.id';
+const DEMO_USER_EMAIL = 'demo@ya.id';
 const DEMO_USER_NAME = 'Budi Demo';
-const DEMO_USER_PASSWORD = 'password123';
+const DEMO_USER_PASSWORD = '12345678';
 
 async function main(): Promise<void> {
   const passwordHash = await bcrypt.hash(DEMO_USER_PASSWORD, 10);
@@ -22,6 +22,7 @@ async function main(): Promise<void> {
     where: { email: DEMO_USER_EMAIL },
     update: {
       name: DEMO_USER_NAME,
+      passwordHash,
     },
     create: {
       name: DEMO_USER_NAME,
