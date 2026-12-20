@@ -4,6 +4,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Live Demo:** [catatan-todo-frontend.vercel.app](https://catatan-todo-frontend.vercel.app)
+**Akun Demo:** Email `demo@ya.id` · Password `12345678` *(seragam untuk Live Demo, seed PostgreSQL lokal, dan mode mock Frontend)*
+**Progres Pengembangan Aktif:** **Hari ke-19 pasca-deploy** *(dihitung sejak deploy perdana `v1.0.0` pada 2 Desember 2026 hingga pembaruan terakhir 20 Desember 2026 — proyek ini terus dikembangkan secara berkelanjutan oleh pemilik)*
+
+> **Catatan Live Demo Produksi:** Pipeline deploy produksi (`backend/vercel.json`) hanya menjalankan migrasi skema (`prisma migrate deploy`) tanpa menjalankan `seed` otomatis. Pastikan akun `demo@ya.id` / `12345678` sudah didaftarkan sekali di Live Demo (atau lewat `npm run prisma:seed` ke database produksi) agar pengunjung langsung bisa login.
 
 Aplikasi web **full-stack** untuk mencatat dan mengelola tugas harian pribadi secara aman. Dibangun sebagai proyek fondasi belajar menggunakan alur kerja industri (*PRD → Arsitektur & Kontrak OpenAPI → Implementasi Paralel → Integrasi → Audit QA → Review → Rilis*).
 
@@ -96,8 +100,8 @@ npm run dev
 *(Di Windows PowerShell, ganti `cp` dengan `Copy-Item .env.example .env`. Pastikan mengubah `JWT_SECRET` di `backend/.env` untuk lingkungan produksi.)*
 
 Akun demo hasil seed:
-- **Email:** `demo@contoh.id`
-- **Password:** `password123`
+- **Email:** `demo@ya.id`
+- **Password:** `12345678`
 
 ### 3. Siapkan & jalankan Frontend (port `5173`)
 Buka terminal baru dari root proyek:
@@ -109,7 +113,7 @@ npm run dev
 ```
 Buka browser ke **`http://localhost:5173`**.
 
-*(Tips: jika ingin menjalankan Frontend tanpa Backend menggunakan data mock lokal, ubah `VITE_USE_MOCK="true"` di `frontend/.env` lalu login dengan `budi@contoh.id` / `rahasia123`.)*
+*(Tips: jika ingin menjalankan Frontend tanpa Backend menggunakan data mock lokal, ubah `VITE_USE_MOCK="true"` di `frontend/.env` lalu login dengan `demo@ya.id` / `12345678`.)*
 
 ---
 
