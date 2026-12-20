@@ -23,6 +23,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pe
 - Ekstraksi helper `validateWithSchema` ke modul bersama (`frontend/src/schemas/validate.ts`) serta penambahan unit test untuk `api/client` dan `CategoryManager` (PR #8).
 - Ekspor `buildTaskQueryString` serta penambahan unit test untuk `api/tasks`, `TaskFilters`, `Layout`, `useTasks`, `useCategories`, `useModalFocusTrap`, dan `ConfirmDialog` (PR #13, #15).
 
+### Fixed
+- Penyeragaman kredensial akun demo (`demo@ya.id` / `12345678`) di `backend/prisma/seed.ts`, data mock frontend, petunjuk login `LoginPage`, tes `LoginPage`, dan `README.md` serta penambahan penghitung hari pengerjaan pasca-deploy di `README.md`.
+
 ---
 
 ## [1.0.0] - 2026-12-02
