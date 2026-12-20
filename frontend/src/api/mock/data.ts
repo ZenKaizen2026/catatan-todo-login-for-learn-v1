@@ -37,10 +37,10 @@ export function createInitialMockUsers(): MockUserRecord[] {
       user: {
         id: DEMO_USER_ID,
         name: 'Budi Santoso',
-        email: 'budi@contoh.id',
+        email: 'demo@ya.id',
         createdAt: '2026-11-24T10:05:00.000Z',
       },
-      password: 'rahasia123',
+      password: '12345678',
     },
   ];
 }
