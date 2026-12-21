@@ -1,6 +1,16 @@
 import type { ReactNode } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom';
 import { AuthProvider, useAuth } from './hooks/useAuth';
+import {
+  resolveDocumentTitle,
+  useDocumentTitle,
+} from './hooks/useDocumentTitle';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -31,9 +41,16 @@ function AuthGuard({ children }: AuthGuardProps) {
   return <>{children}</>;
 }
 
+function RouteDocumentTitle() {
+  const { pathname } = useLocation();
+  useDocumentTitle(resolveDocumentTitle(pathname));
+  return null;
+}
+
 export function AppRoutes() {
   return (
     <AuthProvider>
+      <RouteDocumentTitle />
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
