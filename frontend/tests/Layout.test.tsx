@@ -66,4 +66,21 @@ describe('Layout', () => {
     );
     expect(screen.queryByText('Mode Mock')).not.toBeInTheDocument();
   });
+
+  it('menyediakan skip-link ke landmark main untuk navigasi keyboard', () => {
+    render(
+      <Layout user={makeUser('Budi Santoso')} onLogout={vi.fn()}>
+        <p>Konten utama</p>
+      </Layout>
+    );
+
+    const skipLink = screen.getByRole('link', {
+      name: 'Lewati ke konten utama',
+    });
+    expect(skipLink).toHaveAttribute('href', '#main-content');
+
+    const mainRegion = screen.getByRole('main');
+    expect(mainRegion).toHaveAttribute('id', 'main-content');
+    expect(mainRegion).toHaveAttribute('tabindex', '-1');
+  });
 });
