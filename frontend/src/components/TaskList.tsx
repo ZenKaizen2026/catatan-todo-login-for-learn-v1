@@ -4,6 +4,7 @@ interface TaskListProps {
   tasks: Task[];
   meta: PaginationMeta;
   isLoading: boolean;
+  isRefreshing?: boolean;
   error: string | null;
   hasActiveFilters: boolean;
   onRetry: () => void;
@@ -48,6 +49,7 @@ export function TaskList({
   tasks,
   meta,
   isLoading,
+  isRefreshing = false,
   error,
   hasActiveFilters,
   onRetry,
@@ -107,7 +109,10 @@ export function TaskList({
 
   if (tasks.length === 0) {
     return (
-      <section className="card state-box state-empty">
+      <section
+        className="card state-box state-empty"
+        aria-busy={isRefreshing || undefined}
+      >
         <span className="state-icon-wrap state-icon-empty" aria-hidden="true">
           <svg
             width="24"
@@ -157,12 +162,28 @@ export function TaskList({
   }
 
   return (
-    <section className="stack-md" aria-label="Daftar tugas">
+    <section
+      className="stack-md"
+      aria-label="Daftar tugas"
+      aria-busy={isRefreshing || undefined}
+    >
       <div className="task-summary-bar tabular-nums">
         <span>
           Menampilkan <strong>{tasks.length}</strong> dari{' '}
           <strong>{meta.totalItems}</strong> tugas
         </span>
+        {isRefreshing && (
+          <>
+            {' '}
+            <span
+              className="badge badge-category"
+              role="status"
+              aria-live="polite"
+            >
+              Memperbarui...
+            </span>
+          </>
+        )}
       </div>
 
       <ul className="task-list">
