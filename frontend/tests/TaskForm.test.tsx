@@ -155,4 +155,24 @@ describe('TaskForm', () => {
       'Server sedang sibuk.'
     );
   });
+
+  it('memfokuskan input judul saat form dibuka dan menutup form saat menekan Escape', async () => {
+    const user = userEvent.setup();
+    const onCancel = vi.fn();
+
+    render(
+      <TaskForm
+        mode="create"
+        categories={sampleCategories}
+        onSubmitCreate={vi.fn()}
+        onSubmitUpdate={vi.fn()}
+        onCancel={onCancel}
+      />
+    );
+
+    expect(screen.getByLabelText(/^Judul tugas/i)).toHaveFocus();
+
+    await user.keyboard('{Escape}');
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
 });
