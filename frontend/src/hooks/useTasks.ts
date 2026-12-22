@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { getErrorMessage } from '../api/client';
 import * as tasksApi from '../api/tasks';
+import { useDebouncedValue } from './useDebouncedValue';
 import type {
   CreateTaskRequest,
   PaginationMeta,
@@ -32,12 +33,15 @@ const DEFAULT_META: PaginationMeta = {
   totalPages: 0,
 };
 
+const SEARCH_DEBOUNCE_MS = 250;
+
 export interface UseTasksResult {
   tasks: Task[];
   meta: PaginationMeta;
   filters: TaskFilterState;
   page: number;
   isLoading: boolean;
+  isRefreshing: boolean;
   error: string | null;
   hasActiveFilters: boolean;
   setFilters: (next: Partial<TaskFilterState>) => void;
@@ -55,16 +59,27 @@ export function useTasks(limit = 10): UseTasksResult {
   const [filters, setFiltersState] = useState<TaskFilterState>(DEFAULT_FILTERS);
   const [page, setPageState] = useState<number>(1);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const hasLoadedOnceRef = useRef<boolean>(false);
+  const latestRequestIdRef = useRef<number>(0);
+
+  const debouncedQuery = useDebouncedValue(filters.q, SEARCH_DEBOUNCE_MS);
+  const effectiveQuery = filters.q === '' ? '' : debouncedQuery;
 
   const fetchTasks = useCallback(async () => {
-    setIsLoading(true);
+    const requestId = ++latestRequestIdRef.current;
+    if (hasLoadedOnceRef.current) {
+      setIsRefreshing(true);
+    } else {
+      setIsLoading(true);
+    }
     setError(null);
 
     const query: TaskQueryParams = {
       page,
       limit,
-      q: filters.q,
+      q: effectiveQuery,
       status: filters.status,
       priority: filters.priority,
       categoryId: filters.categoryId,
@@ -72,16 +87,34 @@ export function useTasks(limit = 10): UseTasksResult {
 
     try {
       const response = await tasksApi.getTasks(query);
+      if (requestId !== latestRequestIdRef.current) {
+        return;
+      }
+      hasLoadedOnceRef.current = true;
       setTasks(response.data);
       setMeta(response.meta);
     } catch (err) {
+      if (requestId !== latestRequestIdRef.current) {
+        return;
+      }
+      hasLoadedOnceRef.current = false;
       setError(
         getErrorMessage(err, 'Gagal memuat daftar tugas. Silakan coba lagi.')
       );
     } finally {
-      setIsLoading(false);
+      if (requestId === latestRequestIdRef.current) {
+        setIsLoading(false);
+        setIsRefreshing(false);
+      }
     }
-  }, [page, limit, filters.q, filters.status, filters.priority, filters.categoryId]);
+  }, [
+    page,
+    limit,
+    effectiveQuery,
+    filters.status,
+    filters.priority,
+    filters.categoryId,
+  ]);
 
   useEffect(() => {
     void fetchTasks();
@@ -141,6 +174,7 @@ export function useTasks(limit = 10): UseTasksResult {
     filters,
     page,
     isLoading,
+    isRefreshing,
     error,
     hasActiveFilters,
     setFilters,
