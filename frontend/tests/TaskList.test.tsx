@@ -138,4 +138,16 @@ describe('TaskList', () => {
     await user.click(screen.getByRole('button', { name: 'Berikutnya' }));
     expect(props.onPageChange).toHaveBeenCalledWith(2);
   });
+
+  it('menjaga daftar tugas tetap tampil dengan aria-busy dan badge Memperbarui saat isRefreshing aktif', () => {
+    const props = createBaseProps();
+    render(<TaskList {...props} isRefreshing={true} />);
+
+    const section = screen.getByRole('region', { name: 'Daftar tugas' });
+    expect(section).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('Memperbarui...');
+    expect(
+      screen.getByText('Selesaikan laporan praktikum basis data')
+    ).toBeInTheDocument();
+  });
 });
