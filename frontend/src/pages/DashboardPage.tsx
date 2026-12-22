@@ -303,6 +303,7 @@ export function DashboardPage() {
             tasks={tasksState.tasks}
             meta={tasksState.meta}
             isLoading={tasksState.isLoading}
+            isRefreshing={tasksState.isRefreshing}
             error={tasksState.error}
             hasActiveFilters={tasksState.hasActiveFilters}
             onRetry={() => void tasksState.refetch()}
