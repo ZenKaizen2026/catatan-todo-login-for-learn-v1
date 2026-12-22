@@ -1,4 +1,10 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from 'react';
 import { getErrorMessage } from '../api/client';
 import {
   isoToLocalDateTimeInput,
@@ -51,6 +57,7 @@ export function TaskForm({
   const [fieldErrors, setFieldErrors] = useState<TaskFormFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const titleInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setTitle(initialTask?.title ?? '');
@@ -61,7 +68,15 @@ export function TaskForm({
     setCategoryId(initialTask?.categoryId ?? '');
     setFieldErrors({});
     setFormError(null);
+    titleInputRef.current?.focus();
   }, [initialTask, mode]);
+
+  function handleSectionKeyDown(event: KeyboardEvent<HTMLElement>): void {
+    if (event.key === 'Escape' && !isSubmitting) {
+      event.preventDefault();
+      onCancel();
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
@@ -118,6 +133,7 @@ export function TaskForm({
     <section
       className="card task-form-card"
       aria-labelledby="task-form-heading"
+      onKeyDown={handleSectionKeyDown}
     >
       <div className="section-header">
         <div className="section-heading-group">
@@ -167,6 +183,7 @@ export function TaskForm({
             Judul tugas <span className="required-mark">*</span>
           </label>
           <input
+            ref={titleInputRef}
             id="task-title"
             type="text"
             className={fieldErrors.title ? 'input input-error' : 'input'}
