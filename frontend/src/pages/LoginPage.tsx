@@ -172,8 +172,8 @@ export function LoginPage() {
             <div className="demo-hint">
               <p className="demo-hint-title">Akun Demo (Mode Mock):</p>
               <p>
-                Email: <code>budi@contoh.id</code> · Password:{' '}
-                <code>rahasia123</code>
+                Email: <code>demo@ya.id</code> · Password:{' '}
+                <code>12345678</code>
               </p>
             </div>
           )}

@@ -24,7 +24,7 @@ describe('LoginPage & Autentikasi', () => {
     expect(passwordInput).toHaveAttribute('aria-invalid', 'true');
     expect(passwordInput).toHaveAccessibleDescription('Password wajib diisi.');
 
-    await user.type(emailInput, 'budi@contoh.id');
+    await user.type(emailInput, 'demo@ya.id');
     expect(emailInput).toHaveAttribute('aria-invalid', 'false');
     expect(
       screen.queryByText('Format email tidak valid.')
@@ -40,7 +40,7 @@ describe('LoginPage & Autentikasi', () => {
       </MemoryRouter>
     );
 
-    await user.type(screen.getByLabelText('Email'), 'budi@contoh.id');
+    await user.type(screen.getByLabelText('Email'), 'demo@ya.id');
     await user.type(screen.getByLabelText('Password'), 'password-salah');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
 
@@ -57,8 +57,11 @@ describe('LoginPage & Autentikasi', () => {
       </MemoryRouter>
     );
 
-    await user.type(screen.getByLabelText('Email'), 'budi@contoh.id');
-    await user.type(screen.getByLabelText('Password'), 'rahasia123');
+    expect(screen.getByText('demo@ya.id')).toBeInTheDocument();
+    expect(screen.getByText('12345678')).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText('Email'), 'demo@ya.id');
+    await user.type(screen.getByLabelText('Password'), '12345678');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
 
     expect(
