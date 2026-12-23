@@ -71,4 +71,31 @@ test.describe('E2E Validasi Form, Halaman 404, Aksesibilitas & Responsif (Fase 2
       expect(metrics.hasHorizontalOverflow).toBe(false);
     });
   }
+
+  test('menyajikan favicon.svg dan robots.txt tanpa console error di /login', async ({
+    page,
+    request,
+  }) => {
+    const consoleErrors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        consoleErrors.push(msg.text());
+      }
+    });
+
+    await page.goto('/login');
+    await expect(
+      page.getByRole('heading', { name: 'Masuk ke Catatan & To-do' })
+    ).toBeVisible();
+
+    const faviconRes = await request.get('/favicon.svg');
+    expect(faviconRes.status()).toBe(200);
+    expect(await faviconRes.text()).toContain('<svg');
+
+    const robotsRes = await request.get('/robots.txt');
+    expect(robotsRes.status()).toBe(200);
+    expect(await robotsRes.text()).toContain('User-agent: *');
+
+    expect(consoleErrors).toEqual([]);
+  });
 });
