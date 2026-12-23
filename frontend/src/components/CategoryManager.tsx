@@ -1,4 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from 'react';
 import { getErrorMessage } from '../api/client';
 import { validateCategoryForm } from '../schemas/category.schema';
 import type { Category } from '../types/api';
@@ -34,6 +40,13 @@ export function CategoryManager({
   const [editingName, setEditingName] = useState<string>('');
   const [editError, setEditError] = useState<string | null>(null);
   const [isSavingEdit, setIsSavingEdit] = useState<boolean>(false);
+  const editInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (editingId) {
+      editInputRef.current?.focus();
+    }
+  }, [editingId]);
 
   async function handleCreateSubmit(
     event: FormEvent<HTMLFormElement>
@@ -73,6 +86,13 @@ export function CategoryManager({
     setEditingId(null);
     setEditingName('');
     setEditError(null);
+  }
+
+  function handleEditKeyDown(event: KeyboardEvent<HTMLFormElement>): void {
+    if (event.key === 'Escape' && !isSavingEdit) {
+      event.preventDefault();
+      cancelEdit();
+    }
   }
 
   async function handleEditSubmit(
@@ -223,6 +243,7 @@ export function CategoryManager({
                     onSubmit={(event) =>
                       void handleEditSubmit(event, category.id)
                     }
+                    onKeyDown={handleEditKeyDown}
                     noValidate
                   >
                     <label
@@ -232,6 +253,7 @@ export function CategoryManager({
                       Ubah nama kategori {category.name}
                     </label>
                     <input
+                      ref={editInputRef}
                       id={`edit-category-${category.id}`}
                       type="text"
                       className={

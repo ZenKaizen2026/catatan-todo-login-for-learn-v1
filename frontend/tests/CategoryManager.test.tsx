@@ -127,4 +127,34 @@ describe('CategoryManager', () => {
     await user.click(screen.getByRole('button', { name: 'Coba Lagi' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
+
+  it('memfokuskan input edit inline saat Ubah diklik dan membatalkan edit saat Escape ditekan', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <CategoryManager
+        categories={sampleCategories}
+        selectedCategoryId=""
+        isLoading={false}
+        error={null}
+        onSelectCategory={vi.fn()}
+        onRetry={vi.fn()}
+        onCreate={vi.fn()}
+        onUpdate={vi.fn()}
+        onDeleteRequest={vi.fn()}
+      />
+    );
+
+    await user.click(
+      screen.getByRole('button', { name: 'Ubah kategori Kuliah' })
+    );
+
+    const editInput = screen.getByLabelText('Ubah nama kategori Kuliah');
+    expect(editInput).toHaveFocus();
+
+    await user.keyboard('{Escape}');
+    expect(
+      screen.queryByLabelText('Ubah nama kategori Kuliah')
+    ).not.toBeInTheDocument();
+  });
 });
