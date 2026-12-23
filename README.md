@@ -144,6 +144,18 @@ cd frontend
 npm run test:e2e
 ```
 
+### Skor Kualitas & Aksesibilitas (Lighthouse `v13.9.1`)
+Diaudit pada build produksi lokal (`vite preview`, 24 Desember 2026; halaman `/` menggunakan data mock lokal terautentikasi):
+
+| Halaman | Mode | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|---|
+| `/login` | Mobile & Desktop | **100** | **100** | **100** | **100** |
+| `/register` | Mobile | **100** | **100** | **100** | **100** |
+| `/halaman-404` | Mobile | **100** | **100** | **100** | **100** |
+| `/` (Dashboard) | Mobile & Desktop | **100** | **100** | **100** | **100** |
+
+Detail daftar periksa aksesibilitas tersedia di [`docs/CHECKLIST_A11Y_LIGHTHOUSE.md`](docs/CHECKLIST_A11Y_LIGHTHOUSE.md).
+
 ---
 
 ## Keputusan Teknis Penting (Ringkasan ADR)
