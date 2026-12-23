@@ -23,6 +23,9 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
 
   return (
     <div className="app-shell">
+      <a href="#main-content" className="skip-link">
+        Lewati ke konten utama
+      </a>
       <header className="app-header">
         <div className="app-header-inner">
           <div className="brand-group">
@@ -72,7 +75,9 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
           </nav>
         </div>
       </header>
-      <main className="app-main">{children}</main>
+      <main id="main-content" className="app-main" tabIndex={-1}>
+        {children}
+      </main>
     </div>
   );
 }
