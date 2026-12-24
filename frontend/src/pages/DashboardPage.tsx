@@ -9,6 +9,7 @@ import { TaskList } from '../components/TaskList';
 import { useAuth } from '../hooks/useAuth';
 import { useCategories } from '../hooks/useCategories';
 import { useTasks } from '../hooks/useTasks';
+import { computeTaskSummary } from '../utils/taskMetrics';
 import type {
   Category,
   CreateTaskRequest,
@@ -37,18 +38,8 @@ export function DashboardPage() {
     return null;
   }
 
-  const todoCount = tasksState.tasks.filter(
-    (task) => task.status === 'todo'
-  ).length;
-  const doingCount = tasksState.tasks.filter(
-    (task) => task.status === 'doing'
-  ).length;
-  const doneCount = tasksState.tasks.filter(
-    (task) => task.status === 'done'
-  ).length;
-  const visibleTotal = tasksState.tasks.length;
-  const completionPercent =
-    visibleTotal === 0 ? 0 : Math.round((doneCount / visibleTotal) * 100);
+  const { todoCount, doingCount, doneCount, completionPercent } =
+    computeTaskSummary(tasksState.tasks);
 
   function openCreateForm(): void {
     setEditingTask(null);
