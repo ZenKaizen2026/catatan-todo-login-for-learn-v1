@@ -17,14 +17,17 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pe
 - Validasi Zod inline per-field pada form `/login` dan `/register` yang selaras dengan skema backend.
 - Validasi Zod inline per-field pada `TaskForm` (PR #12) dan `CategoryManager` tambah/ubah (PR #14) dengan pesan selaras skema backend.
 - Hook aksesibilitas `useModalFocusTrap` (*focus trap*, *scroll-lock*, `Escape`, pemulihan fokus) dan `aria-busy` pada `ConfirmDialog` (PR #13).
-- Dokumentasi & catatan belajar: `docs/BELAJAR_AUTH_ZOD.md`, `docs/BELAJAR_CRUD_DATABASE.md`, `docs/CHECKLIST_GITHUB_FASE1.md`, `docs/CHECKLIST_A11Y_LIGHTHOUSE.md`, dan pembaruan `README.md` (PR #9, #10, #11).
+- Aksesibilitas & SEO Frontend: *skip-link* `"Lewati ke konten utama"` di `Layout`, judul tab browser dinamis per rute (`useDocumentTitle`), auto-fokus + shortcut `Escape` pada `TaskForm` dan edit kategori `CategoryManager`, `<meta name="description">`, `theme-color`, `favicon.svg`, serta `robots.txt` hingga audit Lighthouse mencapai **100/100** di seluruh kategori (PR #18, #20, #21).
+- Dokumentasi & catatan belajar: `docs/BELAJAR_AUTH_ZOD.md`, `docs/BELAJAR_CRUD_DATABASE.md`, `docs/BELAJAR_TESTING_A11Y_OPTIMASI.md`, `docs/CHECKLIST_GITHUB_FASE1.md`, `docs/CHECKLIST_A11Y_LIGHTHOUSE.md`, dan pembaruan `README.md` (PR #9, #10, #11, #16, #21).
 
 ### Changed & Tested
 - Ekstraksi helper `validateWithSchema` ke modul bersama (`frontend/src/schemas/validate.ts`) serta penambahan unit test untuk `api/client` dan `CategoryManager` (PR #8).
 - Ekspor `buildTaskQueryString` serta penambahan unit test untuk `api/tasks`, `TaskFilters`, `Layout`, `useTasks`, `useCategories`, `useModalFocusTrap`, dan `ConfirmDialog` (PR #13, #15).
+- Ekstraksi kalkulasi ringkasan status tugas satu-lintasan (`computeTaskSummary` di `utils/taskMetrics.ts`) dan perluasan cakupan unit/integrasi test untuk `useAuth`, `api/auth`, `api/categories`, `mockStore`, `useDebouncedValue`, `useDocumentTitle`, dan `publicAssets` (total 90 tes Vitest frontend, PR #22) serta 6 skenario Playwright E2E baru (`validation-and-a11y.spec.ts`, PR #20, #21).
 
 ### Fixed
-- Penyeragaman kredensial akun demo (`demo@ya.id` / `12345678`) di `backend/prisma/seed.ts`, data mock frontend, petunjuk login `LoginPage`, tes `LoginPage`, dan `README.md` serta penambahan penghitung hari pengerjaan pasca-deploy di `README.md`.
+- Penyeragaman kredensial akun demo (`demo@ya.id` / `12345678`) di `backend/prisma/seed.ts`, data mock frontend, petunjuk login `LoginPage`, tes `LoginPage`, dan `README.md` serta penambahan penghitung hari pengerjaan pasca-deploy di `README.md` (PR #17).
+- Penambahan *debounce* `250ms` pada pencarian judul tugas (`useDebouncedValue`), guard respons API usang (`latestRequestIdRef`), dan status `isRefreshing` di `useTasks` + `TaskList` agar daftar tidak berkedip saat memfilter (PR #19).
 
 ---
 
