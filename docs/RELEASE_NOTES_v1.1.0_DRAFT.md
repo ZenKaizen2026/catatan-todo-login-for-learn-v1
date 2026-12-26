@@ -17,28 +17,29 @@
   - Halaman `NotFoundPage.tsx` untuk rute tidak dikenal (`*`) dengan tautan navigasi sesuai status login pengguna.
 - **Validasi Zod Inline Per-Field Menyeluruh (PR #7, #12, #14):**
   - Pemasangan `zod` di `frontend/` dengan skema `auth.schema.ts`, `task.schema.ts`, dan `category.schema.ts` yang pesannya selaras dengan backend, lengkap dengan `aria-invalid` dan `aria-describedby`.
-- **Aksesibilitas Dialog & Focus Trap (PR #13):**
-  - Hook `useModalFocusTrap` (*Tab focus trap*, *body scroll lock*, `Escape`, pemulihan fokus) serta `aria-busy` pada `ConfirmDialog`.
-- **Dokumentasi, Checklist & Catatan Belajar (PR #9, #10, #11, #16):**
-  - Catatan belajar `docs/BELAJAR_AUTH_ZOD.md` dan `docs/BELAJAR_CRUD_DATABASE.md`, checklist `docs/CHECKLIST_GITHUB_FASE1.md` dan `docs/CHECKLIST_A11Y_LIGHTHOUSE.md`, draf rilis & refleksi mingguan, serta pembaruan `README.md` (prasyarat Node `>= 22`, Fitur Utama, Struktur Repositori).
+- **Aksesibilitas Dialog, Form & Navigasi Keyboard (PR #13, #18, #20):**
+  - Hook `useModalFocusTrap` (*Tab focus trap*, *body scroll lock*, `Escape`, pemulihan fokus) dan `aria-busy` pada `ConfirmDialog`.
+  - Tautan *skip-link* (`Lewati ke konten utama`) + landmark `#main-content` di `Layout`, judul tab browser dinamis per rute (`useDocumentTitle`), serta auto-fokus dan shortcut `Escape` di `TaskForm` dan edit kategori `CategoryManager`.
+- **Aset Publik, Metadata SEO & Audit Lighthouse `100/100` (PR #18, #21):**
+  - Menambahkan `<meta name="description">`, `theme-color`, ikon `frontend/public/favicon.svg`, dan `frontend/public/robots.txt`, serta mencatat skor Lighthouse (`Performance 100`, `Accessibility 100`, `Best Practices 100`, `SEO 100`) di `README.md` dan `docs/CHECKLIST_A11Y_LIGHTHOUSE.md`.
+- **Dokumentasi, Checklist & Catatan Belajar (PR #9, #10, #11, #16, #17, #21):**
+  - Catatan belajar `docs/BELAJAR_AUTH_ZOD.md`, `docs/BELAJAR_CRUD_DATABASE.md`, dan `docs/BELAJAR_TESTING_A11Y_OPTIMASI.md`, checklist `docs/CHECKLIST_GITHUB_FASE1.md` & `docs/CHECKLIST_A11Y_LIGHTHOUSE.md`, draf rilis & refleksi mingguan, serta pembaruan `README.md` (prasyarat Node `>= 22`, Fitur Utama, Struktur Repositori, progres pasca-deploy, dan akun demo seragam).
 
 ### Changed & Tested
-- **Refactor Validasi & Perluasan Cakupan Tes Frontend (PR #8, #13, #15):**
-  - Ekstraksi helper `validateWithSchema` ke `frontend/src/schemas/validate.ts` dan ekspor `buildTaskQueryString` di `frontend/src/api/tasks.ts`.
-  - Penambahan unit & integration test Vitest untuk `api/client`, `api/tasks`, `CategoryManager`, `TaskForm`, `TaskFilters`, `Layout`, `ConfirmDialog`, `useModalFocusTrap`, `useTasks`, `useCategories`, serta `DashboardFlow`.
+- **Refactor Validasi, Metrik & Perluasan Cakupan Tes Frontend (PR #8, #13, #15, #20, #21, #22):**
+  - Ekstraksi helper `validateWithSchema` (`schemas/validate.ts`), ekspor `buildTaskQueryString` (`api/tasks.ts`), serta ekstraksi fungsi satu-lintasan `computeTaskSummary` (`utils/taskMetrics.ts`).
+  - Penambahan unit & integration test Vitest hingga **90 tes (26 file)** dan penambahan spek Playwright E2E `validation-and-a11y.spec.ts` (**6 skenario** di Chromium).
 
 ### Fixed
 - **Perbaikan GitHub Actions CI (PR #5):**
   - Menambahkan `DATABASE_URL` pada langkah `Install dependencies` di backend agar `postinstall` (`prisma generate`) berjalan mulus, serta meningkatkan runner Node.js ke versi `22`.
+- **Penyeragaman Akun Demo (PR #17):**
+  - Menyeragamkan kredensial demo ke `demo@ya.id` / `12345678` di `backend/prisma/seed.ts`, data mock frontend, `LoginPage`, tes, dan `README.md`.
+- **Debounce Pencarian & Pelindung Race Condition (PR #19):**
+  - Menambahkan `useDebouncedValue` (`250ms`), guard respons API usang (`latestRequestIdRef`), dan status `isRefreshing` di `useTasks` + `TaskList`.
 
 ---
 
-## Perubahan Masih di Branch Terbuka (Menunggu Merge ke `main`)
-
-- `chore/demo-credentials-and-weekly-notes`: penyeragaman kredensial akun demo (`demo@ya.id` / `12345678`) di seed backend, mock frontend, `LoginPage`, tes, dan `README.md`; penambahan penghitung hari pengerjaan pasca-deploy di `README.md`; serta pembaruan draf rilis `v1.1.0` dan refleksi Pekan 3.
-
----
-
-## Sisa Target Sebelum Tag `v1.1.0`
-- Administrasi GitHub Fase 1 (manual di UI GitHub): papan GitHub Projects (Kanban), 8 GitHub Issues + milestone `v1.1`, dan *branch protection* `main`.
-- Fase 2 tersisa: audit aksesibilitas/Lighthouse (`>= 90`) beserta pencatatan skor di `README.md`, serta perluasan cakupan tes E2E Playwright.
+## Status Kelengkapan Menjelang Tag `v1.1.0`
+- **Teknis Kode & Kualitas (Fase 2):** Seluruh perbaikan utama, tes unit/E2E, CI hijau, dan skor Lighthouse (`100/100`) telah tuntas di `main`.
+- **Administrasi GitHub Fase 1 (manual di UI GitHub):** Papan GitHub Projects (Kanban), 8 GitHub Issues + milestone `v1.1`, dan *branch protection* `main` (panduan di `docs/CHECKLIST_GITHUB_FASE1.md`).
