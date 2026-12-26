@@ -5,7 +5,7 @@
 
 **Live Demo:** [catatan-todo-frontend.vercel.app](https://catatan-todo-frontend.vercel.app)
 **Akun Demo:** Email `demo@ya.id` · Password `12345678` *(seragam untuk Live Demo, seed PostgreSQL lokal, dan mode mock Frontend)*
-**Progres Pengembangan Aktif:** **Hari ke-19 pasca-deploy** *(dihitung sejak deploy perdana `v1.0.0` pada 2 Desember 2026 hingga pembaruan terakhir 20 Desember 2026 — proyek ini terus dikembangkan secara berkelanjutan oleh pemilik)*
+**Progres Pengembangan Aktif:** **Hari ke-25 pasca-deploy** *(dihitung sejak deploy perdana `v1.0.0` pada 2 Desember 2026 hingga pembaruan terakhir 26 Desember 2026 — proyek ini terus dikembangkan secara berkelanjutan oleh pemilik)*
 
 > **Catatan Live Demo Produksi:** Pipeline deploy produksi (`backend/vercel.json`) hanya menjalankan migrasi skema (`prisma migrate deploy`) tanpa menjalankan `seed` otomatis. Pastikan akun `demo@ya.id` / `12345678` sudah didaftarkan sekali di Live Demo (atau lewat `npm run prisma:seed` ke database produksi) agar pengunjung langsung bisa login.
 
@@ -63,6 +63,7 @@ Aplikasi web **full-stack** untuk mencatat dan mengelola tugas harian pribadi se
 │   ├── DESIGN_SYSTEM.md      # Token warna, tipografi, dan prototipe Soft Nordic
 │   ├── BELAJAR_AUTH_ZOD.md   # Catatan belajar alur Auth, JWT, & Zod untuk pemula
 │   ├── BELAJAR_CRUD_DATABASE.md # Catatan belajar CRUD Tugas, Kategori, & PostgreSQL
+│   ├── BELAJAR_TESTING_A11Y_OPTIMASI.md # Catatan belajar Vitest, Playwright, A11y & Lighthouse
 │   ├── CHECKLIST_A11Y_LIGHTHOUSE.md # Panduan audit aksesibilitas & Lighthouse Fase 2
 │   ├── CHECKLIST_GITHUB_FASE1.md    # Panduan Milestone, Projects, & Branch Protection
 │   ├── openapi.yaml          # Kontrak REST API (14 endpoint, sumber kebenaran)
@@ -132,7 +133,7 @@ npm audit           # Audit keamanan dependensi
 ```bash
 npm run lint        # ESLint
 npm run typecheck   # TypeScript strict check
-npm test            # Tes unit & komponen Vitest (menggunakan mode mock terisolasi)
+npm test            # 90 tes unit & komponen Vitest (menggunakan mode mock terisolasi)
 npm run build       # Build produksi Vite ke dist/
 npm audit           # Audit keamanan dependensi
 ```
