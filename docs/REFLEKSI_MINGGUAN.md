@@ -23,3 +23,14 @@ Catatan refleksi singkat setiap akhir pekan (ritme Minggu) untuk melacak progres
 3. **Kebiasaan Git:** PR #8 hingga PR #16 sukses masuk ke `main` dengan riwayat *atomic commits* yang rapi dan CI GitHub Actions tetap hijau di setiap perubahan kode maupun dokumentasi.
 4. **Keterampilan yang dipelajari:** Cara kerja *focus trap* keyboard di modal/dialog, pemisahan logika query string (`buildTaskQueryString`), pengujian custom React hooks (`useTasks`, `useCategories`), serta memahami perbedaan *migration* vs *seeding* pada database produksi.
 5. **Fokus pekan depan (21–27 Des 2026):** Mendaftarkan akun demo `demo@ya.id` / `12345678` di Live Demo produksi, menuntaskan checklist GitHub Fase 1, menjalankan audit Lighthouse Accessibility (`>= 90`) + catat skornya di `README.md`, lalu memperluas tes E2E Playwright menuju rilis `v1.1.0`.
+
+---
+
+## Pekan 4 (21–27 Desember 2026) — Penuntasan Fase 2 & Rilis `v1.1.0`
+
+### Ringkasan 5 Baris
+1. **Capaian utama:** Menuntaskan seluruh sisa pekerjaan teknis Fase 2 melalui PR #18–#23: *skip-link* & judul tab dinamis (`useDocumentTitle`), *debounce* pencarian `250ms` + pelindung respons usang (`useDebouncedValue`, `latestRequestIdRef`, `isRefreshing`), shortcut `Escape` + auto-fokus form, 6 skenario Playwright E2E baru (`validation-and-a11y.spec.ts`), `favicon.svg` + `robots.txt` hingga skor Lighthouse mencapai **100/100** di semua kategori, ekstraksi `computeTaskSummary`, perluasan tes frontend menjadi **90 tes Vitest (26 file)**, serta catatan belajar `docs/BELAJAR_TESTING_A11Y_OPTIMASI.md`.
+2. **Temuan & perbaikan nyata:** Audit Lighthouse langsung di build produksi menangkap 2 masalah tersembunyi — *console error* `404` untuk `/favicon.ico` (menurunkan Best Practices ke 96) dan `/robots.txt` yang membalas HTML SPA (menurunkan SEO ke 91); keduanya beres hingga 4 kategori menjadi `100/100`. Selain itu, impor `node:fs` di tes frontend sempat memicu error TypeScript karena `frontend/` tidak memasang `@types/node`, lalu diselesaikan rapi memakai fitur `?raw` milik Vite.
+3. **Kebiasaan Git:** Seluruh perubahan besar pekan ini (PR #17–#23) masuk ke `main` dengan *atomic commits* yang rapi dan CI GitHub Actions tetap hijau di setiap push.
+4. **Keterampilan yang dipelajari:** Cara mencegah *race condition* pencarian dengan *debounce* dan ID permintaan terbaru, cara kerja *skip-link* & manajemen fokus keyboard, membedakan unit test (Vitest) vs E2E test (Playwright), serta membaca dan menindaklanjuti audit Lighthouse di build produksi.
+5. **Keputusan pasca-rilis `v1.1.0`:** Proyek memasuki masa **jeda sementara (pause)** setelah rilis `v1.1.0` agar pemilik dapat mengamati, mencoba, dan menilai aplikasi secara mandiri sebelum menentukan arah pengembangan berikutnya (improvisasi tampilan, audit keamanan manual, atau fitur Fase 3).
