@@ -1,6 +1,6 @@
-# Draf Catatan Rilis `v1.1.0` (Belum Dirilis)
+# Catatan Rilis `v1.1.0` — 27 Desember 2026
 
-> Dokumen draf ini disiapkan untuk merangkum perubahan sejak `v1.0.0` sebagai bahan memindahkan bagian `[Unreleased]` di `CHANGELOG.md` ketika milestone `v1.1.0` resmi ditandai (*tag*).
+> Rilis minor pertama pasca-deploy `v1.0.0` (2 Desember 2026) yang merangkum seluruh penguatan fondasi repositori, validasi form menyeluruh, aksesibilitas keyboard, optimasi Lighthouse `100/100`, serta perluasan tes otomatis dan catatan belajar (PR #1–#23).
 
 ---
 
@@ -40,6 +40,6 @@
 
 ---
 
-## Status Kelengkapan Menjelang Tag `v1.1.0`
-- **Teknis Kode & Kualitas (Fase 2):** Seluruh perbaikan utama, tes unit/E2E, CI hijau, dan skor Lighthouse (`100/100`) telah tuntas di `main`.
-- **Administrasi GitHub Fase 1 (manual di UI GitHub):** Papan GitHub Projects (Kanban), 8 GitHub Issues + milestone `v1.1`, dan *branch protection* `main` (panduan di `docs/CHECKLIST_GITHUB_FASE1.md`).
+## Status Rilis `v1.1.0`
+- **Teknis Kode & Kualitas (Fase 2):** Seluruh perbaikan utama, 90 tes unit/integrasi Vitest frontend, 16 tes integrasi backend, 6 skenario E2E Playwright baru, CI hijau, dan skor Lighthouse (`100/100`) telah tuntas di `main`.
+- **Catatan Administrasi GitHub Fase 1 (opsional manual di UI GitHub):** Papan GitHub Projects (Kanban), 8 GitHub Issues + milestone `v1.1`, dan *branch protection* `main` (panduan lengkap ada di `docs/CHECKLIST_GITHUB_FASE1.md`).

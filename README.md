@@ -1,11 +1,11 @@
-# Catatan & To-do dengan Login (Proyek #1 — v1.0)
+# Catatan & To-do dengan Login (Proyek #1 — v1.1.0)
 
 [![CI](https://github.com/ZenKaizen2026/catatan-todo-login-for-learn-v1/actions/workflows/ci.yml/badge.svg)](https://github.com/ZenKaizen2026/catatan-todo-login-for-learn-v1/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Live Demo:** [catatan-todo-frontend.vercel.app](https://catatan-todo-frontend.vercel.app)
 **Akun Demo:** Email `demo@ya.id` · Password `12345678` *(seragam untuk Live Demo, seed PostgreSQL lokal, dan mode mock Frontend)*
-**Progres Pengembangan Aktif:** **Hari ke-25 pasca-deploy** *(dihitung sejak deploy perdana `v1.0.0` pada 2 Desember 2026 hingga pembaruan terakhir 26 Desember 2026 — proyek ini terus dikembangkan secara berkelanjutan oleh pemilik)*
+**Progres Pengembangan Aktif:** **Hari ke-26 pasca-deploy** *(dihitung sejak deploy perdana `v1.0.0` pada 2 Desember 2026 hingga rilis `v1.1.0` pada 27 Desember 2026 — proyek ini terus dikembangkan secara berkelanjutan oleh pemilik)*
 
 > **Catatan Live Demo Produksi:** Pipeline deploy produksi (`backend/vercel.json`) hanya menjalankan migrasi skema (`prisma migrate deploy`) tanpa menjalankan `seed` otomatis. Pastikan akun `demo@ya.id` / `12345678` sudah didaftarkan sekali di Live Demo (atau lewat `npm run prisma:seed` ke database produksi) agar pengunjung langsung bisa login.
 
@@ -68,6 +68,7 @@ Aplikasi web **full-stack** untuk mencatat dan mengelola tugas harian pribadi se
 │   ├── CHECKLIST_GITHUB_FASE1.md    # Panduan Milestone, Projects, & Branch Protection
 │   ├── openapi.yaml          # Kontrak REST API (14 endpoint, sumber kebenaran)
 │   ├── QA_REPORT.md          # Laporan audit QA Putaran 2 (Verdict: LOLOS)
+│   ├── RELEASE_NOTES_v1.1.0.md # Catatan rilis resmi v1.1.0
 │   └── PR_SUMMARY.md         # Ringkasan review & Pull Request
 ├── backend/                  # REST API Fastify + Prisma + Vitest
 └── frontend/                 # Web App React + Vite + Vitest + Playwright E2E

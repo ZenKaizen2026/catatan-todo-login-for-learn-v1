@@ -8,6 +8,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pe
 
 ## [Unreleased]
 
+*(Belum ada perubahan baru sejak rilis `v1.1.0`.)*
+
+---
+
+## [1.1.0] - 2026-12-27
+
 ### Added
 - Panduan kontribusi (`CONTRIBUTING.md`), template laporan bug (`.github/ISSUE_TEMPLATE/bug_report.md`), template permintaan fitur (`.github/ISSUE_TEMPLATE/feature_request.md`), dan template Pull Request (`.github/PULL_REQUEST_TEMPLATE.md`) melalui PR #1.
 - Badge status GitHub Actions CI, tautan *Live Demo* (`https://catatan-todo-frontend.vercel.app`), pembaruan pohon struktur repositori, dan bagian *Berkontribusi* di `README.md` melalui PR #2.
@@ -43,3 +49,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pe
 ### Fixed & Verified
 - Penambalan kerentanan dependensi (`QA-01`, `QA-02`, `QA-04`) hingga `npm audit` mencatat 0 vulnerabilities pada `backend/` dan `frontend/`.
 - Audit QA Putaran 2 dinyatakan **LOLOS** (`docs/QA_REPORT.md`) dengan verifikasi 16 tes integrasi backend (Vitest), 14 tes komponen frontend (Vitest), dan tes E2E Playwright.
+
+---
+
+[Unreleased]: https://github.com/ZenKaizen2026/catatan-todo-login-for-learn-v1/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ZenKaizen2026/catatan-todo-login-for-learn-v1/releases/tag/v1.1.0
